@@ -1,0 +1,761 @@
+{
+  "type": "apoli:gui",
+  "open_with_key": false,
+  "show_inventory": false,
+  "memory": false,
+  "width": 220,
+  "height": 128,
+  "elements": [
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/panel/bond.png",
+      "x": -12,
+      "y": -16,
+      "width": 244,
+      "height": 148,
+      "texture_width": 244,
+      "texture_height": 148
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.title"
+      },
+      "x": 0,
+      "y": 7,
+      "color": "#F4ECDA",
+      "shadow": true,
+      "width": 220,
+      "centered": true
+    },
+    {
+      "type": "apoli:entity",
+      "set": "soul_eater:demon_weapon/partner",
+      "x": -2,
+      "y": 22,
+      "width": 66,
+      "height": 70,
+      "scale": 26,
+      "follow_mouse": true,
+      "condition": {
+        "type": "apoli:entity_set_size",
+        "set": "soul_eater:demon_weapon/partner",
+        "comparison": ">",
+        "compare_to": 0
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.no_partner"
+      },
+      "x": 10,
+      "y": 40,
+      "color": "#A996C4",
+      "shadow": true,
+      "width": 42,
+      "scale": 0.75,
+      "condition": {
+        "type": "apoli:entity_set_size",
+        "set": "soul_eater:demon_weapon/partner",
+        "comparison": ">",
+        "compare_to": 0,
+        "inverted": true
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.0",
+            "color": "#FF4D4D"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 0
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.1",
+            "color": "#FF8A3D"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 1
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.2",
+            "color": "#FFB13B"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 2
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.3",
+            "color": "#FFD84A"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 3
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.4",
+            "color": "#8BE04A"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 4
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.5",
+            "color": "#3DDC84"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 5
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.6",
+            "color": "#3DD6C8"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 6
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.7",
+            "color": "#4AB8FF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 7
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.8",
+            "color": "#5A78FF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 8
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.9",
+            "color": "#9A6BFF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 9
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.10",
+            "color": "#D86BFF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 10
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.11",
+            "color": "#FF6BB5"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:soul/soul_wavelength_hue",
+        "comparison": "==",
+        "compare_to": 11
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.sync",
+        "with": [
+          {
+            "text": "$(soul_eater:demon_weapon/soul_bond_sync)"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 32,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:entity_set_size",
+        "set": "soul_eater:demon_weapon/partner",
+        "comparison": ">",
+        "compare_to": 0
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.strikes",
+        "with": [
+          {
+            "text": "$(soul_eater:demon_weapon/soul_bond_strikes)"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 44,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/partner",
+            "comparison": ">",
+            "compare_to": 0
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/soul_bond_desync",
+            "comparison": "==",
+            "compare_to": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.desynced"
+      },
+      "x": 62,
+      "y": 44,
+      "color": "#FF5C63",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/partner",
+            "comparison": ">",
+            "compare_to": 0
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/soul_bond_desync",
+            "comparison": "==",
+            "compare_to": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.tier",
+        "with": [
+          {
+            "translate": "soul_eater.tier.clashing",
+            "color": "#FF5050"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 56,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/soul_bond_tier",
+            "comparison": "==",
+            "compare_to": 0
+          },
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/partner",
+            "comparison": ">",
+            "compare_to": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.tier",
+        "with": [
+          {
+            "translate": "soul_eater.tier.discordant",
+            "color": "#FFB040"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 56,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/soul_bond_tier",
+            "comparison": "==",
+            "compare_to": 1
+          },
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/partner",
+            "comparison": ">",
+            "compare_to": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.tier",
+        "with": [
+          {
+            "translate": "soul_eater.tier.compatible",
+            "color": "#9BE87A"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 56,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/soul_bond_tier",
+            "comparison": "==",
+            "compare_to": 2
+          },
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/partner",
+            "comparison": ">",
+            "compare_to": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.tier",
+        "with": [
+          {
+            "translate": "soul_eater.tier.harmonious",
+            "color": "#7FE0FF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 56,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/soul_bond_tier",
+            "comparison": "==",
+            "compare_to": 3
+          },
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/partner",
+            "comparison": ">",
+            "compare_to": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.souls",
+        "with": [
+          {
+            "text": "$(soul_eater:demon_weapon/weapon_soul_souls)"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 70,
+      "color": "#FF9A90",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/weapon_soul_death",
+        "comparison": "==",
+        "compare_to": 0
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.witch_yes"
+      },
+      "x": 62,
+      "y": 80,
+      "color": "#C99BFF",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/weapon_soul_witch",
+            "comparison": "==",
+            "compare_to": 1
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/weapon_soul_death",
+            "comparison": "==",
+            "compare_to": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.bond.death"
+      },
+      "x": 62,
+      "y": 70,
+      "color": "#FF5C63",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/weapon_soul_death",
+        "comparison": "==",
+        "compare_to": 1
+      }
+    },
+    {
+      "type": "apoli:button",
+      "text": {
+        "translate": "soul_eater.gui.bond.transform"
+      },
+      "x": 8,
+      "y": 100,
+      "width": 64,
+      "height": 20,
+      "texture_location": "soul_eater:textures/gui/button/64x20_normal.png",
+      "hover_texture_location": "soul_eater:textures/gui/button/64x20_hover.png",
+      "pressed_texture_location": "soul_eater:textures/gui/button/64x20_pressed.png",
+      "disabled_texture_location": "soul_eater:textures/gui/button/64x20_disabled.png",
+      "texture_width": 64,
+      "texture_height": 20,
+      "text_color": "#F4ECDA",
+      "hover_text_color": "#FFFFFF",
+      "action_on_press": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:close_gui"
+          },
+          {
+            "type": "apoli:run_function",
+            "function": "soul_eater:demon_weapon/weapon_soul_transform"
+          }
+        ]
+      },
+      "cooldown": 6,
+      "press_condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/partner",
+            "comparison": ">",
+            "compare_to": 0
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/weapon_soul_state",
+            "comparison": "==",
+            "compare_to": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:button",
+      "text": {
+        "translate": "soul_eater.gui.bond.resync"
+      },
+      "x": 78,
+      "y": 100,
+      "width": 64,
+      "height": 20,
+      "texture_location": "soul_eater:textures/gui/button/64x20_normal.png",
+      "hover_texture_location": "soul_eater:textures/gui/button/64x20_hover.png",
+      "pressed_texture_location": "soul_eater:textures/gui/button/64x20_pressed.png",
+      "disabled_texture_location": "soul_eater:textures/gui/button/64x20_disabled.png",
+      "texture_width": 64,
+      "texture_height": 20,
+      "text_color": "#F4ECDA",
+      "hover_text_color": "#FFFFFF",
+      "action_on_press": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:close_gui"
+          },
+          {
+            "type": "apoli:run_function",
+            "function": "soul_eater:demon_weapon/soul_bond_resync"
+          }
+        ]
+      },
+      "cooldown": 6,
+      "press_condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/partner",
+            "comparison": ">",
+            "compare_to": 0
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/soul_bond_desync",
+            "comparison": "==",
+            "compare_to": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:button",
+      "text": {
+        "translate": "soul_eater.gui.bond.dissolve"
+      },
+      "x": 148,
+      "y": 100,
+      "width": 64,
+      "height": 20,
+      "texture_location": "soul_eater:textures/gui/button/64x20_normal.png",
+      "hover_texture_location": "soul_eater:textures/gui/button/64x20_hover.png",
+      "pressed_texture_location": "soul_eater:textures/gui/button/64x20_pressed.png",
+      "disabled_texture_location": "soul_eater:textures/gui/button/64x20_disabled.png",
+      "texture_width": 64,
+      "texture_height": 20,
+      "text_color": "#F4ECDA",
+      "hover_text_color": "#FFFFFF",
+      "action_on_press": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:close_gui"
+          },
+          {
+            "type": "apoli:run_function",
+            "function": "soul_eater:demon_weapon/soul_bond_dissolve"
+          }
+        ]
+      },
+      "cooldown": 6,
+      "press_condition": {
+        "type": "apoli:entity_set_size",
+        "set": "soul_eater:demon_weapon/partner",
+        "comparison": ">",
+        "compare_to": 0
+      }
+    }
+  ],
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/active.png",
+      "text": {
+        "translate": "soul_eater.badge.bond_panel",
+        "with": [
+          {
+            "keybind": "key.origins.secondary_active"
+          }
+        ]
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "soul_eater.badge.wavelength"
+      }
+    }
+  ]
+}

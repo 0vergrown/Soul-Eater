@@ -1,0 +1,81 @@
+{
+  "type": "apoli:multiple",
+  "model": {
+    "type": "apoli:custom_model_render",
+    "mode": "geometry",
+    "model_location": "soul_eater:soul/witch_soul",
+    "texture_location": "soul_eater:textures/entity/soul/witch_soul.png",
+    "render_type": "emissive",
+    "bind_body_parts": false,
+    "animations": [
+      {
+        "animation": "soul_eater:soul",
+        "name": "animation.soul.float",
+        "loop": true
+      }
+    ]
+  },
+  "trail": {
+    "type": "apoli:particle",
+    "particle": {
+      "type": "apoli:custom",
+      "texture": "soul_eater:textures/particle/soul_wisp.png",
+      "lifetime": 16,
+      "lifetime_variation": 6,
+      "size": 0.22,
+      "size_variation": 0.08,
+      "end_size": 0.02,
+      "color": "#C77BFF",
+      "end_color": "#C77BFF00",
+      "gravity": -0.015,
+      "friction": 0.9,
+      "frames": 4,
+      "frame_layout": "horizontal",
+      "loop_frames": true,
+      "frame_time": 2,
+      "emissive": true,
+      "blend": "additive",
+      "physics": false,
+      "alpha_bleed": true
+    },
+    "count": 1,
+    "frequency": 4,
+    "offset_y": 0.62,
+    "spread": 0.1,
+    "velocity_y": 0.025,
+    "visible_while_invisible": true
+  },
+  "light": {
+    "type": "apoli:particle",
+    "particle": {
+      "type": "apoli:custom",
+      "texture": "soul_eater:textures/particle/soul_spark.png",
+      "lifetime": 12,
+      "lifetime_variation": 5,
+      "size": 0.08,
+      "size_variation": 0.05,
+      "end_size": 0.0,
+      "color": "#FFFFFF",
+      "end_color": "#E8C8FF00",
+      "gravity": 0.01,
+      "friction": 0.88,
+      "frames": 4,
+      "frame_layout": "horizontal",
+      "color_variation": 0.05,
+      "emissive": true,
+      "blend": "additive",
+      "physics": false,
+      "alpha_bleed": true
+    },
+    "count": 1,
+    "frequency": 9,
+    "offset_y": 0.62,
+    "spread": 0.18,
+    "visible_while_invisible": true
+  },
+  "label": {
+    "type": "apoli:modify_label_render",
+    "render_mode": "hide_completely"
+  },
+  "hidden": true
+}

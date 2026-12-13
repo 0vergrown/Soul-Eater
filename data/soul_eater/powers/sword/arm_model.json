@@ -1,0 +1,157 @@
+{
+  "type": "apoli:multiple",
+  "identity": {
+    "type": "apoli:action_on_callback",
+    "entity_action_added": {
+      "type": "apoli:modify_resource",
+      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+      "modifier": {
+        "operation": "set_base",
+        "value": 3
+      }
+    },
+    "entity_action_respawned": {
+      "type": "apoli:modify_resource",
+      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+      "modifier": {
+        "operation": "set_base",
+        "value": 3
+      }
+    }
+  },
+  "right_arm": {
+    "type": "apoli:custom_model_render",
+    "mode": "geometry",
+    "model_location": "soul_eater:arm/sword_right",
+    "texture_location": "soul_eater:textures/entity/arm/sword.png",
+    "render_type": "cutout",
+    "show_first_person": true,
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": ">=",
+          "compare_to": 1
+        }
+      ]
+    }
+  },
+  "left_arm": {
+    "type": "apoli:custom_model_render",
+    "mode": "geometry",
+    "model_location": "soul_eater:arm/sword_left",
+    "texture_location": "soul_eater:textures/entity/arm/sword.png",
+    "render_type": "cutout",
+    "show_first_person": true,
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": "==",
+          "compare_to": 2
+        }
+      ]
+    }
+  },
+  "strength_one": {
+    "type": "apoli:attribute",
+    "modifier": {
+      "attribute": "minecraft:generic.attack_damage",
+      "operation": "add_value",
+      "value": "2.1 * (1 + soul_eater:demon_weapon/weapon_soul_death * 0.5)",
+      "name": "soul_eater_sword_arm_1"
+    },
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": "==",
+          "compare_to": 1
+        }
+      ]
+    }
+  },
+  "strength_both": {
+    "type": "apoli:attribute",
+    "modifier": {
+      "attribute": "minecraft:generic.attack_damage",
+      "operation": "add_value",
+      "value": "2.94 * (1 + soul_eater:demon_weapon/weapon_soul_death * 0.5)",
+      "name": "soul_eater_sword_arm_2"
+    },
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": "==",
+          "compare_to": 2
+        }
+      ]
+    }
+  },
+  "strength_bonded": {
+    "type": "apoli:attribute",
+    "modifier": {
+      "attribute": "minecraft:generic.attack_damage",
+      "operation": "add_value",
+      "value": "1.26 * (1 + soul_eater:demon_weapon/weapon_soul_death * 0.5)",
+      "name": "soul_eater_sword_arm_bonded"
+    },
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": ">=",
+          "compare_to": 1
+        },
+        {
+          "type": "apoli:entity_set_size",
+          "set": "soul_eater:demon_weapon/partner",
+          "comparison": ">",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "hidden": true
+}

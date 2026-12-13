@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/spear.png"
+  },
+  "impact": 0,
+  "order": 5,
+  "powers": [
+    "soul_eater:spear/lance_arm",
+    "soul_eater:spear/wielded_moveset",
+    "soul_eater:spear/arm_model"
+  ]
+}

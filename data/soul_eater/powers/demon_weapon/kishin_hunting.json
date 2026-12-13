@@ -1,0 +1,84 @@
+{
+  "type": "apoli:multiple",
+  "kishin_eggs": {
+    "type": "apoli:action_on_kill",
+    "target_condition": {
+      "type": "apoli:in_tag",
+      "tag": "soul_eater:kishin_eggs"
+    },
+    "bientity_action": {
+      "type": "apoli:target_action",
+      "action": {
+        "type": "apoli:summon_minion",
+        "texture": "soul_eater:textures/entity/soul/blank.png",
+        "follow_owner": false,
+        "invulnerable": true,
+        "max_life_ticks": 1800,
+        "powers": [
+          "soul_eater:souls/kishin_egg"
+        ],
+        "scale": 1.0,
+        "offset": {
+          "x": 0,
+          "y": 0.9,
+          "z": 0
+        },
+        "bientity_action": {
+          "type": "apoli:target_action",
+          "action": {
+            "type": "apoli:modify_entity_data",
+            "data": "no_gravity",
+            "value": true
+          }
+        }
+      }
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "soul_eater:demon_weapon/weapon_soul_state",
+      "comparison": "==",
+      "compare_to": 0
+    }
+  },
+  "witches": {
+    "type": "apoli:action_on_kill",
+    "target_condition": {
+      "type": "apoli:in_tag",
+      "tag": "soul_eater:witches"
+    },
+    "bientity_action": {
+      "type": "apoli:target_action",
+      "action": {
+        "type": "apoli:summon_minion",
+        "texture": "soul_eater:textures/entity/soul/blank.png",
+        "follow_owner": false,
+        "invulnerable": true,
+        "max_life_ticks": 2400,
+        "powers": [
+          "soul_eater:souls/witch_soul"
+        ],
+        "scale": 1.0,
+        "offset": {
+          "x": 0,
+          "y": 0.9,
+          "z": 0
+        },
+        "bientity_action": {
+          "type": "apoli:target_action",
+          "action": {
+            "type": "apoli:modify_entity_data",
+            "data": "no_gravity",
+            "value": true
+          }
+        }
+      }
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "soul_eater:demon_weapon/weapon_soul_state",
+      "comparison": "==",
+      "compare_to": 0
+    }
+  },
+  "hidden": true
+}

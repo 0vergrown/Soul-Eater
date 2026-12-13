@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/echo_shard"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7711
+      },
+      "model": "soul_eater:item/weapon/scythe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7712
+      },
+      "model": "soul_eater:item/weapon/gun"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7713
+      },
+      "model": "soul_eater:item/weapon/sword"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7714
+      },
+      "model": "soul_eater:item/weapon/shuriken"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7715
+      },
+      "model": "soul_eater:item/weapon/spear"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7716
+      },
+      "model": "soul_eater:item/weapon/bo_staff"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7717
+      },
+      "model": "soul_eater:item/weapon/ninja_sword"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7718
+      },
+      "model": "soul_eater:item/weapon/smoke_bomb"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7719
+      },
+      "model": "soul_eater:item/weapon/uncanny_sword"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7720
+      },
+      "model": "soul_eater:item/weapon/chain_sword"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7721
+      },
+      "model": "soul_eater:item/weapon/trident"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7722
+      },
+      "model": "soul_eater:item/weapon/bow"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7811
+      },
+      "model": "soul_eater:item/weapon/witch_hunter"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7812
+      },
+      "model": "soul_eater:item/weapon/death_cannon"
+    }
+  ]
+}

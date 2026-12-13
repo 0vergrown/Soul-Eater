@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/ninja_sword.png"
+  },
+  "impact": 0,
+  "order": 7,
+  "powers": [
+    "soul_eater:ninja_sword/blade_hand",
+    "soul_eater:ninja_sword/wielded_moveset",
+    "soul_eater:ninja_sword/arm_model"
+  ]
+}

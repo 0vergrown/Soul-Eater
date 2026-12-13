@@ -1,0 +1,427 @@
+{
+  "type": "apoli:gui",
+  "open_with_key": false,
+  "closeable": false,
+  "show_inventory": false,
+  "memory": false,
+  "width": 240,
+  "height": 128,
+  "elements": [
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/panel.png",
+      "x": -12,
+      "y": -16,
+      "width": 264,
+      "height": 148,
+      "texture_width": 264,
+      "texture_height": 148
+    },
+    {
+      "type": "apoli:entity",
+      "set": "soul_eater:demon_weapon/partner",
+      "x": 10,
+      "y": 24,
+      "width": 44,
+      "height": 66,
+      "follow_mouse": false
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/soul.png",
+      "x": 170,
+      "y": 38,
+      "width": 32,
+      "height": 32,
+      "texture_width": 32,
+      "texture_height": 32
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/ring.png",
+      "x": 154,
+      "y": 22,
+      "width": 64,
+      "height": 64,
+      "texture_width": 64,
+      "texture_height": 320,
+      "u": 0,
+      "v": "((3 + floor(soul_eater:demon_weapon/soul_bond_sync / 30) + if(soul_eater:demon_weapon/soul_bond_tier >= 3, 1, 0)) - 3) * 64"
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.resonance.title"
+      },
+      "x": 0,
+      "y": 7,
+      "color": "#F4ECDA",
+      "shadow": true,
+      "width": 240,
+      "centered": true
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.resonance.hint"
+      },
+      "x": 66,
+      "y": 82,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "width": 164,
+      "scale": 0.75
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.resonance.art"
+      },
+      "x": 64,
+      "y": 22,
+      "color": "#FFD447",
+      "shadow": true,
+      "scale": 0.75,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/resonance_mode",
+        "comparison": "==",
+        "compare_to": 1
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.resonance.full"
+      },
+      "x": 64,
+      "y": 22,
+      "color": "#6FD9F7",
+      "shadow": true,
+      "scale": 0.75,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/resonance_mode",
+        "comparison": "==",
+        "compare_to": 2
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.resonance.hit"
+      },
+      "x": 75,
+      "y": 66,
+      "color": "#6FD9F7",
+      "shadow": true,
+      "width": 62,
+      "centered": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/resonance_last",
+        "comparison": "==",
+        "compare_to": 1
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.resonance.miss"
+      },
+      "x": 75,
+      "y": 66,
+      "color": "#FF5C63",
+      "shadow": true,
+      "width": 62,
+      "centered": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/resonance_last",
+        "comparison": "==",
+        "compare_to": 2
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pulse.png",
+      "x": "62 + 124 * clamp(((world_time - soul_eater:demon_weapon/resonance_start) - 0) / 24, 0, 1.12) - 8",
+      "y": 46,
+      "width": 16,
+      "height": 16,
+      "texture_width": 16,
+      "texture_height": 16,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_beat",
+            "comparison": "==",
+            "compare_to": 0
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_mode",
+            "comparison": "==",
+            "compare_to": 2
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pulse.png",
+      "x": "62 + 124 * clamp(((world_time - soul_eater:demon_weapon/resonance_start) - 24) / 16, 0, 1.12) - 8",
+      "y": 46,
+      "width": 16,
+      "height": 16,
+      "texture_width": 16,
+      "texture_height": 16,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_beat",
+            "comparison": "==",
+            "compare_to": 1
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_mode",
+            "comparison": "==",
+            "compare_to": 2
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pulse.png",
+      "x": "62 + 124 * clamp(((world_time - soul_eater:demon_weapon/resonance_start) - 40) / 14, 0, 1.12) - 8",
+      "y": 46,
+      "width": 16,
+      "height": 16,
+      "texture_width": 16,
+      "texture_height": 16,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_beat",
+            "comparison": "==",
+            "compare_to": 2
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_mode",
+            "comparison": "==",
+            "compare_to": 2
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pulse.png",
+      "x": "62 + 124 * clamp((world_time - soul_eater:demon_weapon/resonance_start) / 24, 0, 1.12) - 8",
+      "y": 46,
+      "width": 16,
+      "height": 16,
+      "texture_width": 16,
+      "texture_height": 16,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_beat",
+            "comparison": "==",
+            "compare_to": 0
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_mode",
+            "comparison": "==",
+            "compare_to": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pip.png",
+      "x": 186,
+      "y": 102,
+      "width": 10,
+      "height": 10,
+      "texture_width": 20,
+      "texture_height": 10,
+      "u": 0,
+      "v": 0,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/resonance_mode",
+        "comparison": "==",
+        "compare_to": 2
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pip.png",
+      "x": 186,
+      "y": 102,
+      "width": 10,
+      "height": 10,
+      "texture_width": 20,
+      "texture_height": 10,
+      "u": 10,
+      "v": 0,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_mode",
+            "comparison": "==",
+            "compare_to": 2
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_hits",
+            "comparison": ">",
+            "compare_to": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pip.png",
+      "x": 198,
+      "y": 102,
+      "width": 10,
+      "height": 10,
+      "texture_width": 20,
+      "texture_height": 10,
+      "u": 0,
+      "v": 0,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/resonance_mode",
+        "comparison": "==",
+        "compare_to": 2
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pip.png",
+      "x": 198,
+      "y": 102,
+      "width": 10,
+      "height": 10,
+      "texture_width": 20,
+      "texture_height": 10,
+      "u": 10,
+      "v": 0,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_mode",
+            "comparison": "==",
+            "compare_to": 2
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_hits",
+            "comparison": ">",
+            "compare_to": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pip.png",
+      "x": 210,
+      "y": 102,
+      "width": 10,
+      "height": 10,
+      "texture_width": 20,
+      "texture_height": 10,
+      "u": 0,
+      "v": 0,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/resonance_mode",
+        "comparison": "==",
+        "compare_to": 2
+      }
+    },
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/resonance/pip.png",
+      "x": 210,
+      "y": 102,
+      "width": 10,
+      "height": 10,
+      "texture_width": 20,
+      "texture_height": 10,
+      "u": 10,
+      "v": 0,
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_mode",
+            "comparison": "==",
+            "compare_to": 2
+          },
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/resonance_hits",
+            "comparison": ">",
+            "compare_to": 2
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:button",
+      "text": {
+        "translate": "soul_eater.gui.resonance.button"
+      },
+      "x": 70,
+      "y": 98,
+      "width": 100,
+      "height": 20,
+      "texture_location": "soul_eater:textures/gui/button/100x20_normal.png",
+      "hover_texture_location": "soul_eater:textures/gui/button/100x20_hover.png",
+      "pressed_texture_location": "soul_eater:textures/gui/button/100x20_pressed.png",
+      "disabled_texture_location": "soul_eater:textures/gui/button/100x20_disabled.png",
+      "texture_width": 100,
+      "texture_height": 20,
+      "text_color": "#F4ECDA",
+      "hover_text_color": "#FFFFFF",
+      "action_on_press": {
+        "type": "apoli:run_function",
+        "function": "soul_eater:demon_weapon/resonance_press"
+      },
+      "cooldown": 6
+    }
+  ],
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "soul_eater.badge.resonance"
+      }
+    }
+  ]
+}

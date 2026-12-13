@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "origins": [
+    {
+      "condition": {
+        "type": "origins:origin",
+        "layer": "origins:origin",
+        "origin": "soul_eater:demon_weapon",
+        "inverted": true
+      },
+      "origins": [
+        "soul_eater:meister"
+      ]
+    }
+  ]
+}

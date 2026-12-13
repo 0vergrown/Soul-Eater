@@ -1,0 +1,2481 @@
+{
+  "type": "apoli:multiple",
+  "iaido_draw": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_ready",
+        "comparison": "<=",
+        "compare_to": "world_time",
+        "position": 0
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_ready",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + round(20 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 0
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_recharge",
+            "modifier": {
+              "operation": "set_base",
+              "value": "round(20 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 0
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 0
+            }
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim_end",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + 16"
+            }
+          },
+          {
+            "type": "apoli:delay",
+            "ticks": 1,
+            "action": {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/meister_soul_anim",
+              "modifier": {
+                "operation": "set_base",
+                "value": 1
+              }
+            }
+          },
+          {
+            "type": "apoli:raycast",
+            "distance": 3.9,
+            "block": true,
+            "entity": true,
+            "pierce_entities": true,
+            "cone_angle": 50,
+            "fluid_handling": "none",
+            "bientity_condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:equal",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:living"
+                  }
+                },
+                {
+                  "type": "apoli:in_entity_set",
+                  "set": "soul_eater:meister/partner",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/kishin_egg",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/witch_soul",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                  }
+                }
+              ]
+            },
+            "bientity_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:damage",
+                  "amount": 7,
+                  "damage_type": "soul_eater:reap"
+                },
+                {
+                  "type": "apoli:add_velocity",
+                  "z": 0.45,
+                  "reference": "position",
+                  "y": 0.1
+                }
+              ]
+            }
+          },
+          {
+            "type": "apoli:spawn_particles",
+            "particle": {
+              "type": "apoli:custom",
+              "texture": "soul_eater:textures/particle/slash_arc.png",
+              "lifetime": 6,
+              "size": 1.7,
+              "end_size": 2.04,
+              "color": "#FFFFFF",
+              "end_color": "#B9A6FF00",
+              "frames": 4,
+              "frame_layout": "horizontal",
+              "facing": "camera",
+              "roll": 0,
+              "friction": 1.0,
+              "easing": "ease_out_quad",
+              "emissive": true,
+              "blend": "additive",
+              "physics": false,
+              "alpha_bleed": true
+            },
+            "count": 1,
+            "space": "local",
+            "offset_x": -0.0,
+            "offset_y": 1.15,
+            "offset_z": 1.5,
+            "spread": 0.0,
+            "velocity_z": 0.01,
+            "force": true
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.player.attack.sweep",
+            "volume": 0.9,
+            "pitch": 1.3
+          },
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.ninja_sword.iaido_draw",
+              "color": "#B9A6FF"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          }
+        ]
+      },
+      "else_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.recharging",
+              "with": [
+                {
+                  "translate": "soul_eater.move.ninja_sword.iaido_draw"
+                }
+              ],
+              "color": "#9AA6B2"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:block.note_block.hat",
+            "volume": 0.4,
+            "pitch": 0.6
+          }
+        ]
+      }
+    }
+  },
+  "shadow_step": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_ready",
+        "comparison": "<=",
+        "compare_to": "world_time",
+        "position": 1
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_ready",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + round(70 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 1
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_recharge",
+            "modifier": {
+              "operation": "set_base",
+              "value": "round(70 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 1
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 0
+            }
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim_end",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + 15"
+            }
+          },
+          {
+            "type": "apoli:delay",
+            "ticks": 1,
+            "action": {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/meister_soul_anim",
+              "modifier": {
+                "operation": "set_base",
+                "value": 3
+              }
+            }
+          },
+          {
+            "type": "apoli:raycast",
+            "distance": 5.5,
+            "block": true,
+            "entity": true,
+            "pierce_entities": true,
+            "radius": 0.8,
+            "fluid_handling": "none",
+            "bientity_condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:equal",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:living"
+                  }
+                },
+                {
+                  "type": "apoli:in_entity_set",
+                  "set": "soul_eater:meister/partner",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/kishin_egg",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/witch_soul",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                  }
+                }
+              ]
+            },
+            "bientity_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:damage",
+                  "amount": 6,
+                  "damage_type": "soul_eater:reap"
+                },
+                {
+                  "type": "apoli:add_velocity",
+                  "z": 0.5,
+                  "reference": "position",
+                  "y": 0.08
+                }
+              ]
+            }
+          },
+          {
+            "type": "apoli:add_velocity",
+            "space": "local_horizontal_normalized",
+            "y": 0.05,
+            "z": 1.6
+          },
+          {
+            "type": "apoli:spawn_particles",
+            "particle": {
+              "type": "apoli:custom",
+              "texture": "soul_eater:textures/particle/shadow_ooze.png",
+              "lifetime": 16,
+              "lifetime_variation": 6,
+              "size": 0.5,
+              "size_variation": 0.2,
+              "end_size": 0.05,
+              "color": "#140A1E",
+              "end_color": "#05020800",
+              "gravity": 0.02,
+              "friction": 0.9,
+              "frames": 4,
+              "frame_layout": "horizontal",
+              "physics": false,
+              "blend": "translucent",
+              "alpha_bleed": true
+            },
+            "count": 8,
+            "offset_y": 0.8,
+            "spread": {
+              "x": 0.6,
+              "y": 0.5,
+              "z": 0.6
+            },
+            "speed": 0.03
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.enderman.teleport",
+            "volume": 0.5,
+            "pitch": 1.6
+          },
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.ninja_sword.shadow_step",
+              "color": "#B9A6FF"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          }
+        ]
+      },
+      "else_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.recharging",
+              "with": [
+                {
+                  "translate": "soul_eater.move.ninja_sword.shadow_step"
+                }
+              ],
+              "color": "#9AA6B2"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:block.note_block.hat",
+            "volume": 0.4,
+            "pitch": 0.6
+          }
+        ]
+      }
+    }
+  },
+  "crescent_moon": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_ready",
+        "comparison": "<=",
+        "compare_to": "world_time",
+        "position": 2
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_ready",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + round(50 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 2
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_recharge",
+            "modifier": {
+              "operation": "set_base",
+              "value": "round(50 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 2
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 0
+            }
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim_end",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + 16"
+            }
+          },
+          {
+            "type": "apoli:delay",
+            "ticks": 1,
+            "action": {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/meister_soul_anim",
+              "modifier": {
+                "operation": "set_base",
+                "value": 6
+              }
+            }
+          },
+          {
+            "type": "apoli:raycast",
+            "distance": 4.0,
+            "block": true,
+            "entity": true,
+            "pierce_entities": true,
+            "cone_angle": 70,
+            "fluid_handling": "none",
+            "bientity_condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:equal",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:living"
+                  }
+                },
+                {
+                  "type": "apoli:in_entity_set",
+                  "set": "soul_eater:meister/partner",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/kishin_egg",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/witch_soul",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                  }
+                }
+              ]
+            },
+            "bientity_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:damage",
+                  "amount": 6,
+                  "damage_type": "soul_eater:reap"
+                },
+                {
+                  "type": "apoli:add_velocity",
+                  "z": 0.2,
+                  "reference": "position",
+                  "y": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "type": "apoli:spawn_particles",
+            "particle": {
+              "type": "apoli:custom",
+              "texture": "soul_eater:textures/particle/slash_arc.png",
+              "lifetime": 6,
+              "size": 1.7,
+              "end_size": 2.04,
+              "color": "#FFFFFF",
+              "end_color": "#B9A6FF00",
+              "frames": 4,
+              "frame_layout": "horizontal",
+              "facing": "vertical",
+              "roll": 90,
+              "friction": 1.0,
+              "easing": "ease_out_quad",
+              "emissive": true,
+              "blend": "additive",
+              "physics": false,
+              "alpha_bleed": true
+            },
+            "count": 1,
+            "space": "local",
+            "offset_x": -0.0,
+            "offset_y": 1.15,
+            "offset_z": 1.5,
+            "spread": 0.0,
+            "velocity_z": 0.01,
+            "force": true
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.player.attack.sweep",
+            "volume": 0.9,
+            "pitch": 1.2
+          },
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.ninja_sword.crescent_moon",
+              "color": "#B9A6FF"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          }
+        ]
+      },
+      "else_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.recharging",
+              "with": [
+                {
+                  "translate": "soul_eater.move.ninja_sword.crescent_moon"
+                }
+              ],
+              "color": "#9AA6B2"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:block.note_block.hat",
+            "volume": 0.4,
+            "pitch": 0.6
+          }
+        ]
+      }
+    }
+  },
+  "whirlwind_cut": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_ready",
+        "comparison": "<=",
+        "compare_to": "world_time",
+        "position": 3
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_ready",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + round(70 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 3
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_recharge",
+            "modifier": {
+              "operation": "set_base",
+              "value": "round(70 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 3
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 0
+            }
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim_end",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + 12"
+            }
+          },
+          {
+            "type": "apoli:delay",
+            "ticks": 1,
+            "action": {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/meister_soul_anim",
+              "modifier": {
+                "operation": "set_base",
+                "value": 4
+              }
+            }
+          },
+          {
+            "type": "apoli:area_of_effect",
+            "radius": 3.0,
+            "shape": "sphere",
+            "bientity_condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:equal",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:living"
+                  }
+                },
+                {
+                  "type": "apoli:in_entity_set",
+                  "set": "soul_eater:meister/partner",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/kishin_egg",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/witch_soul",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                  }
+                }
+              ]
+            },
+            "bientity_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:damage",
+                  "amount": 6,
+                  "damage_type": "soul_eater:reap"
+                },
+                {
+                  "type": "apoli:add_velocity",
+                  "z": 0.6,
+                  "reference": "position",
+                  "y": 0.2
+                }
+              ]
+            }
+          },
+          {
+            "type": "apoli:delay",
+            "ticks": 6,
+            "action": {
+              "type": "apoli:area_of_effect",
+              "radius": 3.0,
+              "shape": "sphere",
+              "bientity_condition": {
+                "type": "apoli:all_of",
+                "conditions": [
+                  {
+                    "type": "apoli:equal",
+                    "inverted": true
+                  },
+                  {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                      "type": "apoli:living"
+                    }
+                  },
+                  {
+                    "type": "apoli:in_entity_set",
+                    "set": "soul_eater:meister/partner",
+                    "inverted": true
+                  },
+                  {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                      "type": "apoli:power",
+                      "power": "soul_eater:souls/kishin_egg",
+                      "inverted": true
+                    }
+                  },
+                  {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                      "type": "apoli:power",
+                      "power": "soul_eater:souls/witch_soul",
+                      "inverted": true
+                    }
+                  },
+                  {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                      "type": "apoli:entity_type",
+                      "entity_type": "minecraft:armor_stand",
+                      "inverted": true
+                    }
+                  }
+                ]
+              },
+              "bientity_action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:damage",
+                    "amount": 6,
+                    "damage_type": "soul_eater:reap"
+                  },
+                  {
+                    "type": "apoli:add_velocity",
+                    "z": 0.6,
+                    "reference": "position",
+                    "y": 0.2
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "apoli:spawn_particles",
+            "particle": {
+              "type": "apoli:custom",
+              "texture": "soul_eater:textures/particle/wave_ring.png",
+              "lifetime": 8,
+              "size": 0.8,
+              "end_size": 5.0,
+              "color": "#FFFFFF",
+              "end_color": "#B9A6FF00",
+              "frames": 4,
+              "frame_layout": "horizontal",
+              "facing": "horizontal",
+              "easing": "ease_out_quad",
+              "emissive": true,
+              "blend": "additive",
+              "physics": false,
+              "alpha_bleed": true
+            },
+            "count": 1,
+            "offset_y": 1.0,
+            "spread": 0.0,
+            "force": true
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.player.attack.sweep",
+            "volume": 0.9,
+            "pitch": 1.1
+          },
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.ninja_sword.whirlwind_cut",
+              "color": "#B9A6FF"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          }
+        ]
+      },
+      "else_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.recharging",
+              "with": [
+                {
+                  "translate": "soul_eater.move.ninja_sword.whirlwind_cut"
+                }
+              ],
+              "color": "#9AA6B2"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:block.note_block.hat",
+            "volume": 0.4,
+            "pitch": 0.6
+          }
+        ]
+      }
+    }
+  },
+  "hidden_blade": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_ready",
+        "comparison": "<=",
+        "compare_to": "world_time",
+        "position": 4
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_ready",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + round(90 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 4
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_recharge",
+            "modifier": {
+              "operation": "set_base",
+              "value": "round(90 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 4
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 0
+            }
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim_end",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + 15"
+            }
+          },
+          {
+            "type": "apoli:delay",
+            "ticks": 1,
+            "action": {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/meister_soul_anim",
+              "modifier": {
+                "operation": "set_base",
+                "value": 3
+              }
+            }
+          },
+          {
+            "type": "apoli:raycast",
+            "distance": 5.0,
+            "block": true,
+            "entity": true,
+            "pierce_entities": true,
+            "radius": 0.4,
+            "fluid_handling": "none",
+            "bientity_condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:equal",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:living"
+                  }
+                },
+                {
+                  "type": "apoli:in_entity_set",
+                  "set": "soul_eater:meister/partner",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/kishin_egg",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/witch_soul",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                  }
+                }
+              ]
+            },
+            "bientity_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:damage",
+                  "amount": 10,
+                  "damage_type": "soul_eater:reap"
+                },
+                {
+                  "type": "apoli:add_velocity",
+                  "z": 0.5,
+                  "reference": "position",
+                  "y": 0.08
+                },
+                {
+                  "type": "apoli:target_action",
+                  "action": {
+                    "type": "apoli:apply_effect",
+                    "effect": {
+                      "effect": "minecraft:wither",
+                      "duration": 60,
+                      "amplifier": 0,
+                      "show_particles": false,
+                      "show_icon": true
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.player.attack.crit",
+            "volume": 1.0,
+            "pitch": 1.2
+          },
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.ninja_sword.hidden_blade",
+              "color": "#B9A6FF"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          }
+        ]
+      },
+      "else_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.recharging",
+              "with": [
+                {
+                  "translate": "soul_eater.move.ninja_sword.hidden_blade"
+                }
+              ],
+              "color": "#9AA6B2"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:block.note_block.hat",
+            "volume": 0.4,
+            "pitch": 0.6
+          }
+        ]
+      }
+    }
+  },
+  "kunai_volley": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_ready",
+        "comparison": "<=",
+        "compare_to": "world_time",
+        "position": 5
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_ready",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + round(70 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 5
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_recharge",
+            "modifier": {
+              "operation": "set_base",
+              "value": "round(70 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 5
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 0
+            }
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim_end",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + 16"
+            }
+          },
+          {
+            "type": "apoli:delay",
+            "ticks": 1,
+            "action": {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/meister_soul_anim",
+              "modifier": {
+                "operation": "set_base",
+                "value": 7
+              }
+            }
+          },
+          {
+            "type": "apoli:fire_projectile",
+            "texture_location": "soul_eater:textures/projectile/kunai.png",
+            "speed": 2.5,
+            "count": 5,
+            "interval": 1,
+            "divergence": 6,
+            "lifetime": 24,
+            "space": "local",
+            "offset_y": -0.15,
+            "offset_z": 0.4,
+            "owner_bientity_condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:equal",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:living"
+                  }
+                },
+                {
+                  "type": "apoli:in_entity_set",
+                  "set": "soul_eater:meister/partner",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/kishin_egg",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/witch_soul",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                  }
+                }
+              ]
+            },
+            "owner_target_bientity_action_on_hit": {
+              "type": "apoli:damage",
+              "amount": 3,
+              "damage_type": "soul_eater:soul_bullet"
+            }
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.arrow.shoot",
+            "volume": 0.8,
+            "pitch": 1.6
+          },
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.ninja_sword.kunai_volley",
+              "color": "#B9A6FF"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          }
+        ]
+      },
+      "else_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.recharging",
+              "with": [
+                {
+                  "translate": "soul_eater.move.ninja_sword.kunai_volley"
+                }
+              ],
+              "color": "#9AA6B2"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:block.note_block.hat",
+            "volume": 0.4,
+            "pitch": 0.6
+          }
+        ]
+      }
+    }
+  },
+  "smoke_vanish": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_ready",
+        "comparison": "<=",
+        "compare_to": "world_time",
+        "position": 6
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_ready",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + round(140 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 6
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_recharge",
+            "modifier": {
+              "operation": "set_base",
+              "value": "round(140 * (1 - soul_eater:meister/soul_bond_sync / 400) * (1 + 0.5 * soul_eater:meister/soul_bond_desync))"
+            },
+            "position": 6
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 0
+            }
+          },
+          {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim_end",
+            "modifier": {
+              "operation": "set_base",
+              "value": "world_time + 36"
+            }
+          },
+          {
+            "type": "apoli:delay",
+            "ticks": 1,
+            "action": {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/meister_soul_anim",
+              "modifier": {
+                "operation": "set_base",
+                "value": 8
+              }
+            }
+          },
+          {
+            "type": "apoli:apply_effect",
+            "effect": {
+              "effect": "minecraft:invisibility",
+              "duration": 60,
+              "amplifier": 0,
+              "show_particles": false,
+              "show_icon": true
+            }
+          },
+          {
+            "type": "apoli:apply_effect",
+            "effect": {
+              "effect": "minecraft:speed",
+              "duration": 60,
+              "amplifier": 1,
+              "show_particles": false,
+              "show_icon": true
+            }
+          },
+          {
+            "type": "apoli:spawn_particles",
+            "particle": {
+              "type": "apoli:custom",
+              "texture": "soul_eater:textures/particle/smoke_puff.png",
+              "lifetime": 40,
+              "lifetime_variation": 15,
+              "size": 1.2,
+              "size_variation": 0.6,
+              "end_size": 2.64,
+              "color": "#B9BCC8",
+              "end_color": "#B9BCC800",
+              "gravity": -0.003,
+              "friction": 0.92,
+              "frames": 4,
+              "frame_layout": "horizontal",
+              "roll": "rUni(0, 360)",
+              "roll_speed": "rUni(-3, 3)",
+              "physics": false,
+              "blend": "translucent",
+              "alpha_bleed": true
+            },
+            "count": 12,
+            "offset_y": 0.8,
+            "spread": {
+              "x": 0.8,
+              "y": 0.8,
+              "z": 0.8
+            },
+            "speed": 0.02,
+            "force": true
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:block.fire.extinguish",
+            "volume": 0.8,
+            "pitch": 1.2
+          },
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.ninja_sword.smoke_vanish",
+              "color": "#B9A6FF"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          }
+        ]
+      },
+      "else_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:text",
+            "bar": "actionbar",
+            "text": {
+              "translate": "soul_eater.move.recharging",
+              "with": [
+                {
+                  "translate": "soul_eater.move.ninja_sword.smoke_vanish"
+                }
+              ],
+              "color": "#9AA6B2"
+            },
+            "fadein": 2,
+            "duration": 30,
+            "fadeout": 10
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:block.note_block.hat",
+            "volume": 0.4,
+            "pitch": 0.6
+          }
+        ]
+      }
+    }
+  },
+  "assassins_star": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:meister/meister_soul_anim",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:meister/meister_soul_anim_end",
+          "modifier": {
+            "operation": "set_base",
+            "value": "world_time + 15"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 1,
+          "action": {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 3
+            }
+          }
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "apoli:custom",
+            "texture": "soul_eater:textures/particle/soul_wisp.png",
+            "lifetime": 18,
+            "lifetime_variation": 6,
+            "size": 0.3,
+            "size_variation": 0.08,
+            "end_size": 0.02,
+            "color": "#B9A6FF",
+            "end_color": "#B9A6FF00",
+            "gravity": -0.01,
+            "friction": 0.9,
+            "frames": 4,
+            "frame_layout": "horizontal",
+            "loop_frames": true,
+            "frame_time": 2,
+            "emissive": true,
+            "blend": "additive",
+            "physics": false,
+            "alpha_bleed": true
+          },
+          "count": 26,
+          "offset_y": 1.0,
+          "spread": {
+            "x": 0.9,
+            "y": 0.9,
+            "z": 0.9
+          },
+          "speed": 0.02
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "apoli:custom",
+            "texture": "soul_eater:textures/particle/wave_ring.png",
+            "lifetime": 8,
+            "size": 0.8,
+            "end_size": 7.0,
+            "color": "#FFFFFF",
+            "end_color": "#B9A6FF00",
+            "frames": 4,
+            "frame_layout": "horizontal",
+            "facing": "horizontal",
+            "easing": "ease_out_quad",
+            "emissive": true,
+            "blend": "additive",
+            "physics": false,
+            "alpha_bleed": true
+          },
+          "count": 1,
+          "offset_y": 0.15,
+          "spread": 0.0,
+          "force": true
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:block.beacon.power_select",
+          "volume": 1.0,
+          "pitch": 1.4
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 6,
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:add_velocity",
+                "space": "local_horizontal_normalized",
+                "y": 0.05,
+                "z": 1.4
+              },
+              {
+                "type": "apoli:raycast",
+                "distance": 6,
+                "block": true,
+                "entity": true,
+                "pierce_entities": true,
+                "radius": 1.2,
+                "fluid_handling": "none",
+                "bientity_condition": {
+                  "type": "apoli:all_of",
+                  "conditions": [
+                    {
+                      "type": "apoli:equal",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:living"
+                      }
+                    },
+                    {
+                      "type": "apoli:in_entity_set",
+                      "set": "soul_eater:meister/partner",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/kishin_egg",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/witch_soul",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:entity_type",
+                        "entity_type": "minecraft:armor_stand",
+                        "inverted": true
+                      }
+                    }
+                  ]
+                },
+                "bientity_action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:damage",
+                      "amount": 9,
+                      "damage_type": "soul_eater:reap"
+                    },
+                    {
+                      "type": "apoli:add_velocity",
+                      "z": 0.5,
+                      "reference": "position",
+                      "y": 0.08
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "apoli:spawn_particles",
+                "particle": {
+                  "type": "apoli:custom",
+                  "texture": "soul_eater:textures/particle/shadow_ooze.png",
+                  "lifetime": 16,
+                  "lifetime_variation": 6,
+                  "size": 0.5,
+                  "size_variation": 0.2,
+                  "end_size": 0.05,
+                  "color": "#140A1E",
+                  "end_color": "#05020800",
+                  "gravity": 0.02,
+                  "friction": 0.9,
+                  "frames": 4,
+                  "frame_layout": "horizontal",
+                  "physics": false,
+                  "blend": "translucent",
+                  "alpha_bleed": true
+                },
+                "count": 10,
+                "offset_y": 0.8,
+                "spread": {
+                  "x": 0.8,
+                  "y": 0.5,
+                  "z": 0.8
+                },
+                "speed": 0.03
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 11,
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:area_of_effect",
+                "radius": 3.4,
+                "shape": "sphere",
+                "bientity_condition": {
+                  "type": "apoli:all_of",
+                  "conditions": [
+                    {
+                      "type": "apoli:equal",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:living"
+                      }
+                    },
+                    {
+                      "type": "apoli:in_entity_set",
+                      "set": "soul_eater:meister/partner",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/kishin_egg",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/witch_soul",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:entity_type",
+                        "entity_type": "minecraft:armor_stand",
+                        "inverted": true
+                      }
+                    }
+                  ]
+                },
+                "bientity_action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:damage",
+                      "amount": 9,
+                      "damage_type": "soul_eater:reap"
+                    },
+                    {
+                      "type": "apoli:add_velocity",
+                      "z": 0.6,
+                      "reference": "position",
+                      "y": 0.2
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "apoli:spawn_particles",
+                "particle": {
+                  "type": "apoli:custom",
+                  "texture": "soul_eater:textures/particle/slash_arc.png",
+                  "lifetime": 6,
+                  "size": 2.4,
+                  "end_size": 2.88,
+                  "color": "#FFFFFF",
+                  "end_color": "#B9A6FF00",
+                  "frames": 4,
+                  "frame_layout": "horizontal",
+                  "facing": "camera",
+                  "roll": 0,
+                  "friction": 1.0,
+                  "easing": "ease_out_quad",
+                  "emissive": true,
+                  "blend": "additive",
+                  "physics": false,
+                  "alpha_bleed": true
+                },
+                "count": 1,
+                "space": "local",
+                "offset_x": -0.0,
+                "offset_y": 1.15,
+                "offset_z": 1.5,
+                "spread": 0.0,
+                "velocity_z": 0.01,
+                "force": true
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 16,
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:area_of_effect",
+                "radius": 3.4,
+                "shape": "sphere",
+                "bientity_condition": {
+                  "type": "apoli:all_of",
+                  "conditions": [
+                    {
+                      "type": "apoli:equal",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:living"
+                      }
+                    },
+                    {
+                      "type": "apoli:in_entity_set",
+                      "set": "soul_eater:meister/partner",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/kishin_egg",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/witch_soul",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:entity_type",
+                        "entity_type": "minecraft:armor_stand",
+                        "inverted": true
+                      }
+                    }
+                  ]
+                },
+                "bientity_action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:damage",
+                      "amount": 9,
+                      "damage_type": "soul_eater:reap"
+                    },
+                    {
+                      "type": "apoli:add_velocity",
+                      "z": 1.2,
+                      "reference": "position",
+                      "y": 0.2
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "apoli:spawn_particles",
+                "particle": {
+                  "type": "apoli:custom",
+                  "texture": "soul_eater:textures/particle/slash_arc.png",
+                  "lifetime": 6,
+                  "size": 2.4,
+                  "end_size": 2.88,
+                  "color": "#FFFFFF",
+                  "end_color": "#B9A6FF00",
+                  "frames": 4,
+                  "frame_layout": "horizontal",
+                  "facing": "camera",
+                  "roll": 90,
+                  "friction": 1.0,
+                  "easing": "ease_out_quad",
+                  "emissive": true,
+                  "blend": "additive",
+                  "physics": false,
+                  "alpha_bleed": true
+                },
+                "count": 1,
+                "space": "local",
+                "offset_x": -0.0,
+                "offset_y": 1.15,
+                "offset_z": 1.5,
+                "spread": 0.0,
+                "velocity_z": 0.01,
+                "force": true
+              },
+              {
+                "type": "apoli:play_sound",
+                "sound": "minecraft:entity.player.attack.crit",
+                "volume": 1.0,
+                "pitch": 0.8
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:text",
+          "bar": "title",
+          "text": {
+            "translate": "soul_eater.move.ninja_sword.assassins_star",
+            "color": "#B9A6FF"
+          },
+          "fadein": 4,
+          "duration": 40,
+          "fadeout": 12
+        }
+      ]
+    }
+  },
+  "phantom_star": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:meister/meister_soul_anim",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:meister/meister_soul_anim_end",
+          "modifier": {
+            "operation": "set_base",
+            "value": "world_time + 15"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 1,
+          "action": {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 3
+            }
+          }
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "apoli:custom",
+            "texture": "soul_eater:textures/particle/soul_wisp.png",
+            "lifetime": 18,
+            "lifetime_variation": 6,
+            "size": 0.3,
+            "size_variation": 0.08,
+            "end_size": 0.02,
+            "color": "#B9A6FF",
+            "end_color": "#B9A6FF00",
+            "gravity": -0.01,
+            "friction": 0.9,
+            "frames": 4,
+            "frame_layout": "horizontal",
+            "loop_frames": true,
+            "frame_time": 2,
+            "emissive": true,
+            "blend": "additive",
+            "physics": false,
+            "alpha_bleed": true
+          },
+          "count": 26,
+          "offset_y": 1.0,
+          "spread": {
+            "x": 0.9,
+            "y": 0.9,
+            "z": 0.9
+          },
+          "speed": 0.02
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "apoli:custom",
+            "texture": "soul_eater:textures/particle/wave_ring.png",
+            "lifetime": 8,
+            "size": 0.8,
+            "end_size": 7.0,
+            "color": "#FFFFFF",
+            "end_color": "#B9A6FF00",
+            "frames": 4,
+            "frame_layout": "horizontal",
+            "facing": "horizontal",
+            "easing": "ease_out_quad",
+            "emissive": true,
+            "blend": "additive",
+            "physics": false,
+            "alpha_bleed": true
+          },
+          "count": 1,
+          "offset_y": 0.15,
+          "spread": 0.0,
+          "force": true
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:block.beacon.power_select",
+          "volume": 1.0,
+          "pitch": 1.4
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 6,
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:add_velocity",
+                "space": "local_horizontal_normalized",
+                "y": 0.05,
+                "z": 1.5
+              },
+              {
+                "type": "apoli:raycast",
+                "distance": 7,
+                "block": true,
+                "entity": true,
+                "pierce_entities": true,
+                "radius": 1.4,
+                "fluid_handling": "none",
+                "bientity_condition": {
+                  "type": "apoli:all_of",
+                  "conditions": [
+                    {
+                      "type": "apoli:equal",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:living"
+                      }
+                    },
+                    {
+                      "type": "apoli:in_entity_set",
+                      "set": "soul_eater:meister/partner",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/kishin_egg",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/witch_soul",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:entity_type",
+                        "entity_type": "minecraft:armor_stand",
+                        "inverted": true
+                      }
+                    }
+                  ]
+                },
+                "bientity_action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:damage",
+                      "amount": 11,
+                      "damage_type": "soul_eater:reap"
+                    },
+                    {
+                      "type": "apoli:add_velocity",
+                      "z": 0.5,
+                      "reference": "position",
+                      "y": 0.08
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "apoli:spawn_particles",
+                "particle": {
+                  "type": "apoli:custom",
+                  "texture": "soul_eater:textures/particle/shadow_ooze.png",
+                  "lifetime": 16,
+                  "lifetime_variation": 6,
+                  "size": 0.5,
+                  "size_variation": 0.2,
+                  "end_size": 0.05,
+                  "color": "#140A1E",
+                  "end_color": "#05020800",
+                  "gravity": 0.02,
+                  "friction": 0.9,
+                  "frames": 4,
+                  "frame_layout": "horizontal",
+                  "physics": false,
+                  "blend": "translucent",
+                  "alpha_bleed": true
+                },
+                "count": 12,
+                "offset_y": 0.8,
+                "spread": {
+                  "x": 0.9,
+                  "y": 0.5,
+                  "z": 0.9
+                },
+                "speed": 0.03
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 10,
+          "action": {
+            "type": "apoli:area_of_effect",
+            "radius": 3.6,
+            "shape": "sphere",
+            "bientity_condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:equal",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:living"
+                  }
+                },
+                {
+                  "type": "apoli:in_entity_set",
+                  "set": "soul_eater:meister/partner",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/kishin_egg",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/witch_soul",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                  }
+                }
+              ]
+            },
+            "bientity_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:damage",
+                  "amount": 9,
+                  "damage_type": "soul_eater:reap"
+                },
+                {
+                  "type": "apoli:add_velocity",
+                  "z": 0.6,
+                  "reference": "position",
+                  "y": 0.2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 14,
+          "action": {
+            "type": "apoli:area_of_effect",
+            "radius": 3.6,
+            "shape": "sphere",
+            "bientity_condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:equal",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:living"
+                  }
+                },
+                {
+                  "type": "apoli:in_entity_set",
+                  "set": "soul_eater:meister/partner",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/kishin_egg",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/witch_soul",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                  }
+                }
+              ]
+            },
+            "bientity_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:damage",
+                  "amount": 9,
+                  "damage_type": "soul_eater:reap"
+                },
+                {
+                  "type": "apoli:add_velocity",
+                  "z": 0.6,
+                  "reference": "position",
+                  "y": 0.2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 18,
+          "action": {
+            "type": "apoli:area_of_effect",
+            "radius": 3.6,
+            "shape": "sphere",
+            "bientity_condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:equal",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:living"
+                  }
+                },
+                {
+                  "type": "apoli:in_entity_set",
+                  "set": "soul_eater:meister/partner",
+                  "inverted": true
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/kishin_egg",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:power",
+                    "power": "soul_eater:souls/witch_soul",
+                    "inverted": true
+                  }
+                },
+                {
+                  "type": "apoli:target_condition",
+                  "condition": {
+                    "type": "apoli:entity_type",
+                    "entity_type": "minecraft:armor_stand",
+                    "inverted": true
+                  }
+                }
+              ]
+            },
+            "bientity_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:damage",
+                  "amount": 9,
+                  "damage_type": "soul_eater:reap"
+                },
+                {
+                  "type": "apoli:add_velocity",
+                  "z": 0.6,
+                  "reference": "position",
+                  "y": 0.2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 22,
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:area_of_effect",
+                "radius": 3.8,
+                "shape": "sphere",
+                "bientity_condition": {
+                  "type": "apoli:all_of",
+                  "conditions": [
+                    {
+                      "type": "apoli:equal",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:living"
+                      }
+                    },
+                    {
+                      "type": "apoli:in_entity_set",
+                      "set": "soul_eater:meister/partner",
+                      "inverted": true
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/kishin_egg",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:power",
+                        "power": "soul_eater:souls/witch_soul",
+                        "inverted": true
+                      }
+                    },
+                    {
+                      "type": "apoli:target_condition",
+                      "condition": {
+                        "type": "apoli:entity_type",
+                        "entity_type": "minecraft:armor_stand",
+                        "inverted": true
+                      }
+                    }
+                  ]
+                },
+                "bientity_action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:damage",
+                      "amount": 12,
+                      "damage_type": "soul_eater:reap"
+                    },
+                    {
+                      "type": "apoli:add_velocity",
+                      "z": 1.4,
+                      "reference": "position",
+                      "y": 0.2
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "apoli:play_sound",
+                "sound": "minecraft:entity.player.attack.crit",
+                "volume": 1.0,
+                "pitch": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:text",
+          "bar": "title",
+          "text": {
+            "translate": "soul_eater.move.ninja_sword.phantom_star",
+            "color": "#B9A6FF"
+          },
+          "fadein": 4,
+          "duration": 40,
+          "fadeout": 12
+        }
+      ]
+    }
+  },
+  "shadow_clone": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:meister/meister_soul_anim",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:meister/meister_soul_anim_end",
+          "modifier": {
+            "operation": "set_base",
+            "value": "world_time + 36"
+          }
+        },
+        {
+          "type": "apoli:delay",
+          "ticks": 1,
+          "action": {
+            "type": "apoli:modify_resource",
+            "resource": "soul_eater:meister/meister_soul_anim",
+            "modifier": {
+              "operation": "set_base",
+              "value": 8
+            }
+          }
+        },
+        {
+          "type": "apoli:summon_clone",
+          "can_sit": false,
+          "max_life_ticks": 200,
+          "inherit_equipment": true,
+          "summon_id": "soul_eater:shadow_clone",
+          "offset": {
+            "x": 1.2,
+            "y": 0,
+            "z": -0.5
+          },
+          "space": "local"
+        },
+        {
+          "type": "apoli:summon_clone",
+          "can_sit": false,
+          "max_life_ticks": 200,
+          "inherit_equipment": true,
+          "summon_id": "soul_eater:shadow_clone",
+          "offset": {
+            "x": -1.2,
+            "y": 0,
+            "z": -0.5
+          },
+          "space": "local"
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "apoli:custom",
+            "texture": "soul_eater:textures/particle/smoke_puff.png",
+            "lifetime": 40,
+            "lifetime_variation": 15,
+            "size": 1.2,
+            "size_variation": 0.6,
+            "end_size": 2.64,
+            "color": "#B9BCC8",
+            "end_color": "#B9BCC800",
+            "gravity": -0.003,
+            "friction": 0.92,
+            "frames": 4,
+            "frame_layout": "horizontal",
+            "roll": "rUni(0, 360)",
+            "roll_speed": "rUni(-3, 3)",
+            "physics": false,
+            "blend": "translucent",
+            "alpha_bleed": true
+          },
+          "count": 14,
+          "offset_y": 0.8,
+          "spread": {
+            "x": 1.2,
+            "y": 0.8,
+            "z": 1.2
+          },
+          "speed": 0.02,
+          "force": true
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:entity.illusioner.mirror_move",
+          "volume": 1.0,
+          "pitch": 1.0
+        },
+        {
+          "type": "apoli:text",
+          "bar": "actionbar",
+          "text": {
+            "translate": "soul_eater.move.ninja_sword.shadow_clone",
+            "color": "#B9A6FF"
+          },
+          "fadein": 2,
+          "duration": 40,
+          "fadeout": 10
+        }
+      ]
+    }
+  },
+  "hidden": true
+}

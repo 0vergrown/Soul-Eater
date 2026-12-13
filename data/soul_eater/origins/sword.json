@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/sword.png"
+  },
+  "impact": 0,
+  "order": 3,
+  "powers": [
+    "soul_eater:sword/arm_sword",
+    "soul_eater:sword/wielded_moveset",
+    "soul_eater:sword/arm_model"
+  ]
+}

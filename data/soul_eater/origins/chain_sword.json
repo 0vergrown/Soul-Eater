@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/chain_sword.png"
+  },
+  "impact": 0,
+  "order": 10,
+  "powers": [
+    "soul_eater:chain_sword/chain_arm",
+    "soul_eater:chain_sword/wielded_moveset",
+    "soul_eater:chain_sword/arm_model"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/trident.png"
+  },
+  "impact": 0,
+  "order": 11,
+  "powers": [
+    "soul_eater:trident/prong_arm",
+    "soul_eater:trident/wielded_moveset",
+    "soul_eater:trident/arm_model"
+  ]
+}

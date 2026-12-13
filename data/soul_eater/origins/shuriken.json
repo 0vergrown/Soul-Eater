@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/shuriken.png"
+  },
+  "impact": 0,
+  "order": 4,
+  "powers": [
+    "soul_eater:shuriken/palm_star",
+    "soul_eater:shuriken/wielded_moveset",
+    "soul_eater:shuriken/arm_model"
+  ]
+}

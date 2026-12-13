@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/bo_staff.png"
+  },
+  "impact": 0,
+  "order": 6,
+  "powers": [
+    "soul_eater:bo_staff/staff_arm",
+    "soul_eater:bo_staff/wielded_moveset",
+    "soul_eater:bo_staff/arm_model"
+  ]
+}

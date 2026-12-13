@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/gun.png"
+  },
+  "impact": 0,
+  "order": 2,
+  "powers": [
+    "soul_eater:gun/arm_barrel",
+    "soul_eater:gun/wielded_moveset",
+    "soul_eater:gun/arm_model"
+  ]
+}

@@ -1,0 +1,641 @@
+{
+  "type": "apoli:gui",
+  "open_with_key": false,
+  "show_inventory": false,
+  "memory": false,
+  "width": 220,
+  "height": 128,
+  "elements": [
+    {
+      "type": "apoli:image",
+      "texture_location": "soul_eater:textures/gui/panel/perception.png",
+      "x": -12,
+      "y": -16,
+      "width": 244,
+      "height": 148,
+      "texture_width": 244,
+      "texture_height": 148
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.title"
+      },
+      "x": 0,
+      "y": 7,
+      "color": "#F4ECDA",
+      "shadow": true,
+      "width": 220,
+      "centered": true
+    },
+    {
+      "type": "apoli:entity",
+      "set": "soul_eater:meister/perceived",
+      "x": -2,
+      "y": 22,
+      "width": 66,
+      "height": 70,
+      "scale": 26,
+      "follow_mouse": false
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.0",
+            "color": "#FF4D4D"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 0
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.1",
+            "color": "#FF8A3D"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 1
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.2",
+            "color": "#FFB13B"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 2
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.3",
+            "color": "#FFD84A"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 3
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.4",
+            "color": "#8BE04A"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 4
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.5",
+            "color": "#3DDC84"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 5
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.6",
+            "color": "#3DD6C8"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 6
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.7",
+            "color": "#4AB8FF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 7
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.8",
+            "color": "#5A78FF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 8
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.9",
+            "color": "#9A6BFF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 9
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.10",
+            "color": "#D86BFF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 10
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.wavelength",
+        "with": [
+          {
+            "translate": "soul_eater.wavelength.11",
+            "color": "#FF6BB5"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 20,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_type",
+        "comparison": "==",
+        "compare_to": 11
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.tier",
+        "with": [
+          {
+            "translate": "soul_eater.tier.clashing",
+            "color": "#FF5050"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 32,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_tier",
+        "comparison": "==",
+        "compare_to": 0
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.tier",
+        "with": [
+          {
+            "translate": "soul_eater.tier.discordant",
+            "color": "#FFB040"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 32,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_tier",
+        "comparison": "==",
+        "compare_to": 1
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.tier",
+        "with": [
+          {
+            "translate": "soul_eater.tier.compatible",
+            "color": "#9BE87A"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 32,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_tier",
+        "comparison": "==",
+        "compare_to": 2
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.tier",
+        "with": [
+          {
+            "translate": "soul_eater.tier.harmonious",
+            "color": "#7FE0FF"
+          }
+        ]
+      },
+      "x": 62,
+      "y": 32,
+      "color": "#E4D9EE",
+      "shadow": true,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_tier",
+        "comparison": "==",
+        "compare_to": 3
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.not_weapon"
+      },
+      "x": 62,
+      "y": 46,
+      "color": "#A996C4",
+      "shadow": true,
+      "width": 150,
+      "scale": 0.75,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_state",
+        "comparison": "==",
+        "compare_to": -1
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.free"
+      },
+      "x": 62,
+      "y": 46,
+      "color": "#9BE87A",
+      "shadow": true,
+      "width": 150,
+      "scale": 0.75,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_state",
+        "comparison": "==",
+        "compare_to": 0
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.taken"
+      },
+      "x": 62,
+      "y": 46,
+      "color": "#FFA22B",
+      "shadow": true,
+      "width": 150,
+      "scale": 0.75,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_state",
+        "comparison": "==",
+        "compare_to": 1
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.yours"
+      },
+      "x": 62,
+      "y": 46,
+      "color": "#6FD9F7",
+      "shadow": true,
+      "width": 150,
+      "scale": 0.75,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_state",
+        "comparison": "==",
+        "compare_to": 2
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.yours_desynced"
+      },
+      "x": 62,
+      "y": 46,
+      "color": "#FF5C63",
+      "shadow": true,
+      "width": 150,
+      "scale": 0.75,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_state",
+        "comparison": "==",
+        "compare_to": 3
+      }
+    },
+    {
+      "type": "apoli:text",
+      "text": {
+        "translate": "soul_eater.gui.perception.hint"
+      },
+      "x": 62,
+      "y": 66,
+      "color": "#A996C4",
+      "shadow": true,
+      "width": 150,
+      "scale": 0.75
+    },
+    {
+      "type": "apoli:button",
+      "text": {
+        "translate": "soul_eater.gui.perception.propose"
+      },
+      "x": 8,
+      "y": 100,
+      "width": 64,
+      "height": 20,
+      "texture_location": "soul_eater:textures/gui/button/64x20_normal.png",
+      "hover_texture_location": "soul_eater:textures/gui/button/64x20_hover.png",
+      "pressed_texture_location": "soul_eater:textures/gui/button/64x20_pressed.png",
+      "disabled_texture_location": "soul_eater:textures/gui/button/64x20_disabled.png",
+      "texture_width": 64,
+      "texture_height": 20,
+      "text_color": "#F4ECDA",
+      "hover_text_color": "#FFFFFF",
+      "action_on_press": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:close_gui"
+          },
+          {
+            "type": "apoli:run_function",
+            "function": "soul_eater:meister/meister_soul_propose"
+          }
+        ]
+      },
+      "cooldown": 6,
+      "press_condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:resource",
+            "resource": "soul_eater:meister/meister_soul_perceived_state",
+            "comparison": "==",
+            "compare_to": 0
+          },
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:meister/partner",
+            "comparison": "==",
+            "compare_to": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "apoli:button",
+      "text": {
+        "translate": "soul_eater.gui.perception.resync"
+      },
+      "x": 78,
+      "y": 100,
+      "width": 64,
+      "height": 20,
+      "texture_location": "soul_eater:textures/gui/button/64x20_normal.png",
+      "hover_texture_location": "soul_eater:textures/gui/button/64x20_hover.png",
+      "pressed_texture_location": "soul_eater:textures/gui/button/64x20_pressed.png",
+      "disabled_texture_location": "soul_eater:textures/gui/button/64x20_disabled.png",
+      "texture_width": 64,
+      "texture_height": 20,
+      "text_color": "#F4ECDA",
+      "hover_text_color": "#FFFFFF",
+      "action_on_press": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:close_gui"
+          },
+          {
+            "type": "apoli:action_on_entity_set",
+            "set": "soul_eater:meister/perceived",
+            "bientity_action": {
+              "type": "apoli:target_action",
+              "action": {
+                "type": "apoli:run_function",
+                "function": "soul_eater:demon_weapon/soul_bond_resync"
+              }
+            },
+            "bientity_condition": {
+              "type": "apoli:in_entity_set",
+              "set": "soul_eater:meister/partner"
+            }
+          }
+        ]
+      },
+      "cooldown": 6,
+      "press_condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_state",
+        "comparison": "==",
+        "compare_to": 3
+      }
+    },
+    {
+      "type": "apoli:button",
+      "text": {
+        "translate": "soul_eater.gui.perception.dissolve"
+      },
+      "x": 148,
+      "y": 100,
+      "width": 64,
+      "height": 20,
+      "texture_location": "soul_eater:textures/gui/button/64x20_normal.png",
+      "hover_texture_location": "soul_eater:textures/gui/button/64x20_hover.png",
+      "pressed_texture_location": "soul_eater:textures/gui/button/64x20_pressed.png",
+      "disabled_texture_location": "soul_eater:textures/gui/button/64x20_disabled.png",
+      "texture_width": 64,
+      "texture_height": 20,
+      "text_color": "#F4ECDA",
+      "hover_text_color": "#FFFFFF",
+      "action_on_press": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:close_gui"
+          },
+          {
+            "type": "apoli:action_on_entity_set",
+            "set": "soul_eater:meister/perceived",
+            "bientity_action": {
+              "type": "apoli:target_action",
+              "action": {
+                "type": "apoli:run_function",
+                "function": "soul_eater:demon_weapon/soul_bond_dissolve"
+              }
+            },
+            "bientity_condition": {
+              "type": "apoli:in_entity_set",
+              "set": "soul_eater:meister/partner"
+            }
+          }
+        ]
+      },
+      "cooldown": 6,
+      "press_condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:meister/meister_soul_perceived_state",
+        "comparison": ">=",
+        "compare_to": 2
+      }
+    }
+  ],
+  "hidden": true
+}

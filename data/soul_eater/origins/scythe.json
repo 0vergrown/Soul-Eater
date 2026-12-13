@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/scythe.png"
+  },
+  "impact": 0,
+  "order": 1,
+  "powers": [
+    "soul_eater:scythe/arm_blade",
+    "soul_eater:scythe/wielded_moveset",
+    "soul_eater:scythe/arm_model"
+  ]
+}

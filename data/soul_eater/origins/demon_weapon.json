@@ -1,0 +1,25 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/demon_weapon.png"
+  },
+  "impact": 2,
+  "order": 40,
+  "powers": [
+    "soul_eater:demon_weapon/weapon_transformation",
+    "soul_eater:demon_weapon/partial_transformation",
+    "soul_eater:demon_weapon/wielded",
+    "soul_eater:demon_weapon/soul_resonance",
+    "soul_eater:demon_weapon/soul_bond_panel",
+    "soul_eater:demon_weapon/soul_eating",
+    "soul_eater:demon_weapon/death_weapon",
+    "soul_eater:soul/soul_wavelength",
+    "soul_eater:demon_weapon/weapon_soul",
+    "soul_eater:demon_weapon/soul_bond",
+    "soul_eater:demon_weapon/partner",
+    "soul_eater:demon_weapon/suitor",
+    "soul_eater:demon_weapon/resonance",
+    "soul_eater:demon_weapon/partner_request",
+    "soul_eater:demon_weapon/kishin_hunting",
+    "soul_eater:demon_weapon/weapon_hud"
+  ]
+}

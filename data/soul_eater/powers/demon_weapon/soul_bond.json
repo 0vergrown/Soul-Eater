@@ -1,0 +1,1375 @@
+{
+  "type": "apoli:multiple",
+  "sync": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 100,
+    "start_value": 0
+  },
+  "strikes": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 3,
+    "start_value": 0
+  },
+  "desync": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0
+  },
+  "tier": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 3,
+    "start_value": 0
+  },
+  "tries": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 8,
+    "start_value": 0
+  },
+  "chance": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 100,
+    "start_value": 0,
+    "persistent": false
+  },
+  "near": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0,
+    "persistent": false
+  },
+  "mirror": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:action_on_entity_set",
+      "set": "soul_eater:demon_weapon/partner",
+      "bientity_action": {
+        "type": "apoli:target_action",
+        "action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/soul_bond_sync",
+              "modifier": {
+                "operation": "set_base",
+                "value": "actor_resource(soul_eater:demon_weapon/soul_bond_sync)"
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/soul_bond_strikes",
+              "modifier": {
+                "operation": "set_base",
+                "value": "actor_resource(soul_eater:demon_weapon/soul_bond_strikes)"
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/soul_bond_desync",
+              "modifier": {
+                "operation": "set_base",
+                "value": "actor_resource(soul_eater:demon_weapon/soul_bond_desync)"
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/soul_bond_tier",
+              "modifier": {
+                "operation": "set_base",
+                "value": "actor_resource(soul_eater:demon_weapon/soul_bond_tier)"
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/soul_bond_death",
+              "modifier": {
+                "operation": "set_base",
+                "value": "actor_resource(soul_eater:demon_weapon/weapon_soul_death)"
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:meister/soul_bond_form",
+              "modifier": {
+                "operation": "set_base",
+                "value": "actor_resource(soul_eater:demon_weapon/weapon_soul_form)"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "shift": {
+    "type": "apoli:function",
+    "parameters": [
+      "amount"
+    ],
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/soul_bond_sync",
+          "modifier": {
+            "operation": "add_base_early",
+            "value": "[amount]"
+          }
+        },
+        {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:all_of",
+            "conditions": [
+              {
+                "type": "apoli:resource",
+                "resource": "soul_eater:demon_weapon/soul_bond_sync",
+                "comparison": "<=",
+                "compare_to": 0
+              },
+              {
+                "type": "apoli:entity_set_size",
+                "set": "soul_eater:demon_weapon/partner",
+                "comparison": ">",
+                "compare_to": 0
+              },
+              {
+                "type": "apoli:resource",
+                "resource": "soul_eater:demon_weapon/soul_bond_desync",
+                "comparison": "==",
+                "compare_to": 0
+              }
+            ]
+          },
+          "if_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:modify_resource",
+                "resource": "soul_eater:demon_weapon/soul_bond_desync",
+                "modifier": {
+                  "operation": "set_base",
+                  "value": 1
+                }
+              },
+              {
+                "type": "apoli:run_function",
+                "function": "soul_eater:demon_weapon/soul_bond_mirror"
+              },
+              {
+                "type": "apoli:text",
+                "bar": "title",
+                "text": {
+                  "translate": "soul_eater.bond.desync.title",
+                  "color": "#FF6060"
+                },
+                "fadein": 4,
+                "duration": 50,
+                "fadeout": 12
+              },
+              {
+                "type": "apoli:text",
+                "bar": "subtitle",
+                "text": {
+                  "translate": "soul_eater.bond.desync.subtitle",
+                  "color": "#D8E6F0"
+                },
+                "fadein": 4,
+                "duration": 50,
+                "fadeout": 12
+              },
+              {
+                "type": "apoli:action_on_entity_set",
+                "set": "soul_eater:demon_weapon/partner",
+                "bientity_action": {
+                  "type": "apoli:target_action",
+                  "action": {
+                    "type": "apoli:and",
+                    "actions": [
+                      {
+                        "type": "apoli:text",
+                        "bar": "title",
+                        "text": {
+                          "translate": "soul_eater.bond.desync.title",
+                          "color": "#FF6060"
+                        },
+                        "fadein": 4,
+                        "duration": 50,
+                        "fadeout": 12
+                      },
+                      {
+                        "type": "apoli:text",
+                        "bar": "subtitle",
+                        "text": {
+                          "translate": "soul_eater.bond.desync.subtitle",
+                          "color": "#D8E6F0"
+                        },
+                        "fadein": 4,
+                        "duration": 50,
+                        "fadeout": 12
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "apoli:play_sound",
+                "sound": "minecraft:block.glass.break",
+                "volume": 0.9,
+                "pitch": 0.6
+              },
+              {
+                "type": "apoli:action_on_entity_set",
+                "set": "soul_eater:demon_weapon/partner",
+                "bientity_action": {
+                  "type": "apoli:target_action",
+                  "action": {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:block.glass.break",
+                    "volume": 0.9,
+                    "pitch": 0.6
+                  }
+                }
+              }
+            ]
+          },
+          "else_action": {
+            "type": "apoli:run_function",
+            "function": "soul_eater:demon_weapon/soul_bond_mirror"
+          }
+        }
+      ]
+    }
+  },
+  "strike": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/soul_bond_strikes",
+          "modifier": {
+            "operation": "add_base_early",
+            "value": 1
+          }
+        },
+        {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:all_of",
+            "conditions": [
+              {
+                "type": "apoli:resource",
+                "resource": "soul_eater:demon_weapon/soul_bond_strikes",
+                "comparison": ">=",
+                "compare_to": 3
+              },
+              {
+                "type": "apoli:resource",
+                "resource": "soul_eater:demon_weapon/soul_bond_desync",
+                "comparison": "==",
+                "compare_to": 0
+              }
+            ]
+          },
+          "if_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:modify_resource",
+                "resource": "soul_eater:demon_weapon/soul_bond_desync",
+                "modifier": {
+                  "operation": "set_base",
+                  "value": 1
+                }
+              },
+              {
+                "type": "apoli:run_function",
+                "function": "soul_eater:demon_weapon/soul_bond_mirror"
+              },
+              {
+                "type": "apoli:text",
+                "bar": "title",
+                "text": {
+                  "translate": "soul_eater.bond.desync.title",
+                  "color": "#FF6060"
+                },
+                "fadein": 4,
+                "duration": 50,
+                "fadeout": 12
+              },
+              {
+                "type": "apoli:text",
+                "bar": "subtitle",
+                "text": {
+                  "translate": "soul_eater.bond.desync.subtitle",
+                  "color": "#D8E6F0"
+                },
+                "fadein": 4,
+                "duration": 50,
+                "fadeout": 12
+              },
+              {
+                "type": "apoli:action_on_entity_set",
+                "set": "soul_eater:demon_weapon/partner",
+                "bientity_action": {
+                  "type": "apoli:target_action",
+                  "action": {
+                    "type": "apoli:and",
+                    "actions": [
+                      {
+                        "type": "apoli:text",
+                        "bar": "title",
+                        "text": {
+                          "translate": "soul_eater.bond.desync.title",
+                          "color": "#FF6060"
+                        },
+                        "fadein": 4,
+                        "duration": 50,
+                        "fadeout": 12
+                      },
+                      {
+                        "type": "apoli:text",
+                        "bar": "subtitle",
+                        "text": {
+                          "translate": "soul_eater.bond.desync.subtitle",
+                          "color": "#D8E6F0"
+                        },
+                        "fadein": 4,
+                        "duration": 50,
+                        "fadeout": 12
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "apoli:play_sound",
+                "sound": "minecraft:block.glass.break",
+                "volume": 0.9,
+                "pitch": 0.6
+              },
+              {
+                "type": "apoli:action_on_entity_set",
+                "set": "soul_eater:demon_weapon/partner",
+                "bientity_action": {
+                  "type": "apoli:target_action",
+                  "action": {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:block.glass.break",
+                    "volume": 0.9,
+                    "pitch": 0.6
+                  }
+                }
+              }
+            ]
+          },
+          "else_action": {
+            "type": "apoli:run_function",
+            "function": "soul_eater:demon_weapon/soul_bond_mirror"
+          }
+        }
+      ]
+    }
+  },
+  "accept": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:all_of",
+        "conditions": [
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/suitor",
+            "comparison": ">",
+            "compare_to": 0
+          },
+          {
+            "type": "apoli:entity_set_size",
+            "set": "soul_eater:demon_weapon/partner",
+            "comparison": "==",
+            "compare_to": 0
+          }
+        ]
+      },
+      "if_action": {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:random_chance",
+          "chance": "soul_eater:demon_weapon/soul_bond_chance / 100"
+        },
+        "if_action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:action_on_entity_set",
+              "set": "soul_eater:demon_weapon/suitor",
+              "bientity_action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:add_to_entity_set",
+                    "set": "soul_eater:demon_weapon/partner"
+                  },
+                  {
+                    "type": "apoli:invert",
+                    "action": {
+                      "type": "apoli:add_to_entity_set",
+                      "set": "soul_eater:meister/partner"
+                    }
+                  },
+                  {
+                    "type": "apoli:target_action",
+                    "action": {
+                      "type": "apoli:spawn_particles",
+                      "particle": {
+                        "type": "apoli:custom",
+                        "texture": "soul_eater:textures/particle/soul_wisp.png",
+                        "lifetime": 18,
+                        "lifetime_variation": 6,
+                        "size": 0.3,
+                        "size_variation": 0.08,
+                        "end_size": 0.02,
+                        "color": "#E9F6FF",
+                        "end_color": "#E9F6FF00",
+                        "gravity": -0.01,
+                        "friction": 0.9,
+                        "frames": 4,
+                        "frame_layout": "horizontal",
+                        "loop_frames": true,
+                        "frame_time": 2,
+                        "emissive": true,
+                        "blend": "additive",
+                        "physics": false,
+                        "alpha_bleed": true
+                      },
+                      "count": 24,
+                      "offset_y": 1.0,
+                      "spread": {
+                        "x": 0.7,
+                        "y": 0.9,
+                        "z": 0.7
+                      },
+                      "speed": 0.02
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:demon_weapon/soul_bond_sync",
+              "modifier": {
+                "operation": "set_base",
+                "value": "20 + 10 * soul_eater:demon_weapon/soul_bond_tier"
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:demon_weapon/soul_bond_strikes",
+              "modifier": {
+                "operation": "set_base",
+                "value": 0
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:demon_weapon/soul_bond_desync",
+              "modifier": {
+                "operation": "set_base",
+                "value": 0
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:demon_weapon/soul_bond_tries",
+              "modifier": {
+                "operation": "set_base",
+                "value": 0
+              }
+            },
+            {
+              "type": "apoli:run_function",
+              "function": "soul_eater:demon_weapon/soul_bond_mirror"
+            },
+            {
+              "type": "apoli:text",
+              "bar": "title",
+              "text": {
+                "translate": "soul_eater.bond.formed.title",
+                "color": "#7FE0FF"
+              },
+              "fadein": 4,
+              "duration": 50,
+              "fadeout": 12
+            },
+            {
+              "type": "apoli:text",
+              "bar": "subtitle",
+              "text": {
+                "translate": "soul_eater.bond.formed.subtitle",
+                "color": "#D8E6F0"
+              },
+              "fadein": 4,
+              "duration": 50,
+              "fadeout": 12
+            },
+            {
+              "type": "apoli:action_on_entity_set",
+              "set": "soul_eater:demon_weapon/partner",
+              "bientity_action": {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:text",
+                      "bar": "title",
+                      "text": {
+                        "translate": "soul_eater.bond.formed.title",
+                        "color": "#7FE0FF"
+                      },
+                      "fadein": 4,
+                      "duration": 50,
+                      "fadeout": 12
+                    },
+                    {
+                      "type": "apoli:text",
+                      "bar": "subtitle",
+                      "text": {
+                        "translate": "soul_eater.bond.formed.subtitle",
+                        "color": "#D8E6F0"
+                      },
+                      "fadein": 4,
+                      "duration": 50,
+                      "fadeout": 12
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "apoli:spawn_particles",
+              "particle": {
+                "type": "apoli:custom",
+                "texture": "soul_eater:textures/particle/soul_wisp.png",
+                "lifetime": 18,
+                "lifetime_variation": 6,
+                "size": 0.3,
+                "size_variation": 0.08,
+                "end_size": 0.02,
+                "color": "#E9F6FF",
+                "end_color": "#E9F6FF00",
+                "gravity": -0.01,
+                "friction": 0.9,
+                "frames": 4,
+                "frame_layout": "horizontal",
+                "loop_frames": true,
+                "frame_time": 2,
+                "emissive": true,
+                "blend": "additive",
+                "physics": false,
+                "alpha_bleed": true
+              },
+              "count": 24,
+              "offset_y": 1.0,
+              "spread": {
+                "x": 0.7,
+                "y": 0.9,
+                "z": 0.7
+              },
+              "speed": 0.02
+            },
+            {
+              "type": "apoli:play_sound",
+              "sound": "minecraft:block.beacon.power_select",
+              "volume": 1.0,
+              "pitch": 1.2
+            },
+            {
+              "type": "apoli:action_on_entity_set",
+              "set": "soul_eater:demon_weapon/partner",
+              "bientity_action": {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:play_sound",
+                  "sound": "minecraft:block.beacon.power_select",
+                  "volume": 1.0,
+                  "pitch": 1.2
+                }
+              }
+            },
+            {
+              "type": "apoli:action_on_entity_set",
+              "set": "soul_eater:demon_weapon/suitor",
+              "bientity_action": {
+                "type": "apoli:remove_from_entity_set",
+                "set": "soul_eater:demon_weapon/suitor"
+              }
+            }
+          ]
+        },
+        "else_action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:damage",
+              "amount": "if(soul_eater:demon_weapon/soul_bond_tier >= 3, 2, if(soul_eater:demon_weapon/soul_bond_tier >= 2, 4, if(soul_eater:demon_weapon/soul_bond_tier >= 1, 8, 16)))",
+              "damage_type": "soul_eater:rejection"
+            },
+            {
+              "type": "apoli:action_on_entity_set",
+              "set": "soul_eater:demon_weapon/suitor",
+              "bientity_action": {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:damage",
+                      "amount": "if(actor_resource(soul_eater:demon_weapon/soul_bond_tier) >= 3, 2, if(actor_resource(soul_eater:demon_weapon/soul_bond_tier) >= 2, 4, if(actor_resource(soul_eater:demon_weapon/soul_bond_tier) >= 1, 8, 16)))",
+                      "damage_type": "soul_eater:rejection"
+                    },
+                    {
+                      "type": "apoli:text",
+                      "bar": "actionbar",
+                      "text": {
+                        "translate": "soul_eater.bond.request_rejected",
+                        "color": "#FF7070"
+                      },
+                      "fadein": 2,
+                      "duration": 70,
+                      "fadeout": 10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:demon_weapon/soul_bond_tries",
+              "modifier": {
+                "operation": "add_base_early",
+                "value": 1
+              }
+            },
+            {
+              "type": "apoli:text",
+              "bar": "actionbar",
+              "text": {
+                "translate": "soul_eater.bond.request_rejected",
+                "color": "#FF7070"
+              },
+              "fadein": 2,
+              "duration": 70,
+              "fadeout": 10
+            },
+            {
+              "type": "apoli:play_sound",
+              "sound": "minecraft:entity.player.hurt_sweet_berry_bush",
+              "volume": 0.8,
+              "pitch": 0.6
+            },
+            {
+              "type": "apoli:action_on_entity_set",
+              "set": "soul_eater:demon_weapon/suitor",
+              "bientity_action": {
+                "type": "apoli:remove_from_entity_set",
+                "set": "soul_eater:demon_weapon/suitor"
+              }
+            }
+          ]
+        }
+      },
+      "else_action": {
+        "type": "apoli:text",
+        "bar": "actionbar",
+        "text": {
+          "translate": "soul_eater.bond.request_expired",
+          "color": "gray"
+        },
+        "fadein": 2,
+        "duration": 40,
+        "fadeout": 10
+      }
+    }
+  },
+  "decline": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:action_on_entity_set",
+          "set": "soul_eater:demon_weapon/suitor",
+          "bientity_action": {
+            "type": "apoli:target_action",
+            "action": {
+              "type": "apoli:text",
+              "bar": "actionbar",
+              "text": {
+                "translate": "soul_eater.bond.request_declined",
+                "color": "#FFB070"
+              },
+              "fadein": 2,
+              "duration": 60,
+              "fadeout": 10
+            }
+          }
+        },
+        {
+          "type": "apoli:action_on_entity_set",
+          "set": "soul_eater:demon_weapon/suitor",
+          "bientity_action": {
+            "type": "apoli:remove_from_entity_set",
+            "set": "soul_eater:demon_weapon/suitor"
+          }
+        }
+      ]
+    }
+  },
+  "resync": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/soul_bond_near",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:action_on_entity_set",
+          "set": "soul_eater:demon_weapon/partner",
+          "bientity_action": {
+            "type": "apoli:actor_action",
+            "action": {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:demon_weapon/soul_bond_near",
+              "modifier": {
+                "operation": "set_base",
+                "value": 1
+              }
+            }
+          },
+          "bientity_condition": {
+            "type": "apoli:distance",
+            "comparison": "<=",
+            "compare_to": 8
+          }
+        },
+        {
+          "type": "apoli:if_else_list",
+          "actions": [
+            {
+              "condition": {
+                "type": "apoli:resource",
+                "resource": "soul_eater:demon_weapon/soul_bond_desync",
+                "comparison": "==",
+                "compare_to": 0
+              },
+              "action": {
+                "type": "apoli:text",
+                "bar": "actionbar",
+                "text": {
+                  "translate": "soul_eater.bond.not_desynced",
+                  "color": "gray"
+                },
+                "fadein": 2,
+                "duration": 40,
+                "fadeout": 10
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:resource",
+                "resource": "soul_eater:demon_weapon/soul_bond_near",
+                "comparison": "==",
+                "compare_to": 0
+              },
+              "action": {
+                "type": "apoli:text",
+                "bar": "actionbar",
+                "text": {
+                  "translate": "soul_eater.bond.too_far",
+                  "color": "gray"
+                },
+                "fadein": 2,
+                "duration": 40,
+                "fadeout": 10
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:random_chance",
+                "chance": "min(0.95, if(soul_eater:demon_weapon/soul_bond_tier >= 3, 0.85, if(soul_eater:demon_weapon/soul_bond_tier >= 2, 0.6, if(soul_eater:demon_weapon/soul_bond_tier >= 1, 0.35, 0.15))) + 0.15 + 0.12 * soul_eater:demon_weapon/soul_bond_tries)"
+              },
+              "action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:modify_resource",
+                    "resource": "soul_eater:demon_weapon/soul_bond_desync",
+                    "modifier": {
+                      "operation": "set_base",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "type": "apoli:modify_resource",
+                    "resource": "soul_eater:demon_weapon/soul_bond_strikes",
+                    "modifier": {
+                      "operation": "set_base",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "type": "apoli:modify_resource",
+                    "resource": "soul_eater:demon_weapon/soul_bond_sync",
+                    "modifier": {
+                      "operation": "set_base",
+                      "value": "25 + 5 * soul_eater:demon_weapon/soul_bond_tier"
+                    }
+                  },
+                  {
+                    "type": "apoli:modify_resource",
+                    "resource": "soul_eater:demon_weapon/soul_bond_tries",
+                    "modifier": {
+                      "operation": "set_base",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "type": "apoli:run_function",
+                    "function": "soul_eater:demon_weapon/soul_bond_mirror"
+                  },
+                  {
+                    "type": "apoli:text",
+                    "bar": "title",
+                    "text": {
+                      "translate": "soul_eater.bond.resync.title",
+                      "color": "#7FE0FF"
+                    },
+                    "fadein": 4,
+                    "duration": 50,
+                    "fadeout": 12
+                  },
+                  {
+                    "type": "apoli:text",
+                    "bar": "subtitle",
+                    "text": {
+                      "translate": "soul_eater.bond.resync.subtitle",
+                      "color": "#D8E6F0"
+                    },
+                    "fadein": 4,
+                    "duration": 50,
+                    "fadeout": 12
+                  },
+                  {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "soul_eater:demon_weapon/partner",
+                    "bientity_action": {
+                      "type": "apoli:target_action",
+                      "action": {
+                        "type": "apoli:and",
+                        "actions": [
+                          {
+                            "type": "apoli:text",
+                            "bar": "title",
+                            "text": {
+                              "translate": "soul_eater.bond.resync.title",
+                              "color": "#7FE0FF"
+                            },
+                            "fadein": 4,
+                            "duration": 50,
+                            "fadeout": 12
+                          },
+                          {
+                            "type": "apoli:text",
+                            "bar": "subtitle",
+                            "text": {
+                              "translate": "soul_eater.bond.resync.subtitle",
+                              "color": "#D8E6F0"
+                            },
+                            "fadein": 4,
+                            "duration": 50,
+                            "fadeout": 12
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "apoli:spawn_particles",
+                    "particle": {
+                      "type": "apoli:custom",
+                      "texture": "soul_eater:textures/particle/soul_wisp.png",
+                      "lifetime": 18,
+                      "lifetime_variation": 6,
+                      "size": 0.3,
+                      "size_variation": 0.08,
+                      "end_size": 0.02,
+                      "color": "#E9F6FF",
+                      "end_color": "#E9F6FF00",
+                      "gravity": -0.01,
+                      "friction": 0.9,
+                      "frames": 4,
+                      "frame_layout": "horizontal",
+                      "loop_frames": true,
+                      "frame_time": 2,
+                      "emissive": true,
+                      "blend": "additive",
+                      "physics": false,
+                      "alpha_bleed": true
+                    },
+                    "count": 20,
+                    "offset_y": 1.0,
+                    "spread": {
+                      "x": 0.7,
+                      "y": 0.9,
+                      "z": 0.7
+                    },
+                    "speed": 0.02
+                  },
+                  {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "soul_eater:demon_weapon/partner",
+                    "bientity_action": {
+                      "type": "apoli:target_action",
+                      "action": {
+                        "type": "apoli:spawn_particles",
+                        "particle": {
+                          "type": "apoli:custom",
+                          "texture": "soul_eater:textures/particle/soul_wisp.png",
+                          "lifetime": 18,
+                          "lifetime_variation": 6,
+                          "size": 0.3,
+                          "size_variation": 0.08,
+                          "end_size": 0.02,
+                          "color": "#E9F6FF",
+                          "end_color": "#E9F6FF00",
+                          "gravity": -0.01,
+                          "friction": 0.9,
+                          "frames": 4,
+                          "frame_layout": "horizontal",
+                          "loop_frames": true,
+                          "frame_time": 2,
+                          "emissive": true,
+                          "blend": "additive",
+                          "physics": false,
+                          "alpha_bleed": true
+                        },
+                        "count": 20,
+                        "offset_y": 1.0,
+                        "spread": {
+                          "x": 0.7,
+                          "y": 0.9,
+                          "z": 0.7
+                        },
+                        "speed": 0.02
+                      }
+                    }
+                  },
+                  {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:block.beacon.activate",
+                    "volume": 0.8,
+                    "pitch": 1.6
+                  },
+                  {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "soul_eater:demon_weapon/partner",
+                    "bientity_action": {
+                      "type": "apoli:target_action",
+                      "action": {
+                        "type": "apoli:play_sound",
+                        "sound": "minecraft:block.beacon.activate",
+                        "volume": 0.8,
+                        "pitch": 1.6
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:constant",
+                "value": true
+              },
+              "action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:if_else",
+                    "condition": {
+                      "type": "apoli:resource",
+                      "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                      "comparison": "==",
+                      "compare_to": 1
+                    },
+                    "if_action": {
+                      "type": "apoli:and",
+                      "actions": [
+                        {
+                          "type": "apoli:modify_resource",
+                          "resource": "soul_eater:demon_weapon/weapon_soul_rebind",
+                          "modifier": {
+                            "operation": "set_base",
+                            "value": 1
+                          }
+                        },
+                        {
+                          "type": "apoli:end_possession"
+                        },
+                        {
+                          "type": "apoli:damage",
+                          "amount": "(if(soul_eater:demon_weapon/soul_bond_tier >= 3, 2, if(soul_eater:demon_weapon/soul_bond_tier >= 2, 4, if(soul_eater:demon_weapon/soul_bond_tier >= 1, 8, 16)))) * 0.5",
+                          "damage_type": "soul_eater:rejection"
+                        },
+                        {
+                          "type": "apoli:action_on_entity_set",
+                          "set": "soul_eater:demon_weapon/partner",
+                          "bientity_action": {
+                            "type": "apoli:possess",
+                            "end_action": {
+                              "type": "apoli:actor_action",
+                              "action": {
+                                "type": "apoli:if_else",
+                                "condition": {
+                                  "type": "apoli:all_of",
+                                  "conditions": [
+                                    {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                                      "comparison": "==",
+                                      "compare_to": 1
+                                    },
+                                    {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_rebind",
+                                      "comparison": "==",
+                                      "compare_to": 0
+                                    }
+                                  ]
+                                },
+                                "if_action": {
+                                  "type": "apoli:run_function",
+                                  "function": "soul_eater:demon_weapon/weapon_soul_revert"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "apoli:modify_resource",
+                          "resource": "soul_eater:demon_weapon/weapon_soul_rebind",
+                          "modifier": {
+                            "operation": "set_base",
+                            "value": 0
+                          }
+                        }
+                      ]
+                    },
+                    "else_action": {
+                      "type": "apoli:damage",
+                      "amount": "(if(soul_eater:demon_weapon/soul_bond_tier >= 3, 2, if(soul_eater:demon_weapon/soul_bond_tier >= 2, 4, if(soul_eater:demon_weapon/soul_bond_tier >= 1, 8, 16)))) * 0.5",
+                      "damage_type": "soul_eater:rejection"
+                    }
+                  },
+                  {
+                    "type": "apoli:text",
+                    "bar": "actionbar",
+                    "text": {
+                      "translate": "soul_eater.bond.rejected",
+                      "color": "#FF7070"
+                    },
+                    "fadein": 2,
+                    "duration": 60,
+                    "fadeout": 10
+                  },
+                  {
+                    "type": "apoli:spawn_particles",
+                    "particle": {
+                      "type": "minecraft:damage_indicator"
+                    },
+                    "count": 6,
+                    "offset_y": 1.0,
+                    "spread": 0.4,
+                    "speed": 0.1
+                  },
+                  {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "soul_eater:demon_weapon/partner",
+                    "bientity_action": {
+                      "type": "apoli:target_action",
+                      "action": {
+                        "type": "apoli:and",
+                        "actions": [
+                          {
+                            "type": "apoli:damage",
+                            "amount": "(if(actor_resource(soul_eater:demon_weapon/soul_bond_tier) >= 3, 2, if(actor_resource(soul_eater:demon_weapon/soul_bond_tier) >= 2, 4, if(actor_resource(soul_eater:demon_weapon/soul_bond_tier) >= 1, 8, 16)))) * 0.5",
+                            "damage_type": "soul_eater:rejection"
+                          },
+                          {
+                            "type": "apoli:text",
+                            "bar": "actionbar",
+                            "text": {
+                              "translate": "soul_eater.bond.rejected",
+                              "color": "#FF7070"
+                            },
+                            "fadein": 2,
+                            "duration": 60,
+                            "fadeout": 10
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.player.hurt_sweet_berry_bush",
+                    "volume": 0.8,
+                    "pitch": 0.6
+                  },
+                  {
+                    "type": "apoli:modify_resource",
+                    "resource": "soul_eater:demon_weapon/soul_bond_tries",
+                    "modifier": {
+                      "operation": "add_base_early",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "type": "apoli:text",
+                    "bar": "title",
+                    "text": {
+                      "translate": "soul_eater.bond.resync_failed.title",
+                      "color": "#FFB070"
+                    },
+                    "fadein": 4,
+                    "duration": 50,
+                    "fadeout": 12
+                  },
+                  {
+                    "type": "apoli:text",
+                    "bar": "subtitle",
+                    "text": {
+                      "translate": "soul_eater.bond.resync_failed.subtitle",
+                      "color": "#D8E6F0"
+                    },
+                    "fadein": 4,
+                    "duration": 50,
+                    "fadeout": 12
+                  },
+                  {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "soul_eater:demon_weapon/partner",
+                    "bientity_action": {
+                      "type": "apoli:target_action",
+                      "action": {
+                        "type": "apoli:and",
+                        "actions": [
+                          {
+                            "type": "apoli:text",
+                            "bar": "title",
+                            "text": {
+                              "translate": "soul_eater.bond.resync_failed.title",
+                              "color": "#FFB070"
+                            },
+                            "fadein": 4,
+                            "duration": 50,
+                            "fadeout": 12
+                          },
+                          {
+                            "type": "apoli:text",
+                            "bar": "subtitle",
+                            "text": {
+                              "translate": "soul_eater.bond.resync_failed.subtitle",
+                              "color": "#D8E6F0"
+                            },
+                            "fadein": 4,
+                            "duration": 50,
+                            "fadeout": 12
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dissolve": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/weapon_soul_state",
+            "comparison": "==",
+            "compare_to": 1
+          },
+          "if_action": {
+            "type": "apoli:run_function",
+            "function": "soul_eater:demon_weapon/weapon_soul_revert"
+          }
+        },
+        {
+          "type": "apoli:action_on_entity_set",
+          "set": "soul_eater:demon_weapon/partner",
+          "bientity_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:meister/soul_bond_sync",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:meister/soul_bond_strikes",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:meister/soul_bond_desync",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:meister/soul_bond_tier",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:meister/soul_bond_death",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:meister/soul_bond_form",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "type": "apoli:text",
+                      "bar": "actionbar",
+                      "text": {
+                        "translate": "soul_eater.bond.dissolved",
+                        "color": "#FFB070"
+                      },
+                      "fadein": 2,
+                      "duration": 60,
+                      "fadeout": 10
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "apoli:invert",
+                "action": {
+                  "type": "apoli:remove_from_entity_set",
+                  "set": "soul_eater:meister/partner"
+                }
+              },
+              {
+                "type": "apoli:remove_from_entity_set",
+                "set": "soul_eater:demon_weapon/partner"
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/soul_bond_sync",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/soul_bond_strikes",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/soul_bond_desync",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:text",
+          "bar": "actionbar",
+          "text": {
+            "translate": "soul_eater.bond.dissolved",
+            "color": "#FFB070"
+          },
+          "fadein": 2,
+          "duration": 60,
+          "fadeout": 10
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:block.chain.break",
+          "volume": 0.8,
+          "pitch": 0.7
+        }
+      ]
+    }
+  },
+  "hidden": true
+}

@@ -1,0 +1,5940 @@
+{
+  "type": "apoli:multiple",
+  "form": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 12,
+    "start_value": 0
+  },
+  "state": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0
+  },
+  "arm": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 2,
+    "start_value": 0
+  },
+  "watch": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0,
+    "persistent": false
+  },
+  "ok": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0,
+    "persistent": false
+  },
+  "rebind": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0,
+    "persistent": false
+  },
+  "souls": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 99,
+    "start_value": 0
+  },
+  "witch": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0
+  },
+  "death": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0
+  },
+  "anim": {
+    "type": "apoli:resource",
+    "min": 0,
+    "start_value": 0,
+    "persistent": false
+  },
+  "anim_end": {
+    "type": "apoli:resource",
+    "start_value": 0,
+    "persistent": false
+  },
+  "solo_ready": {
+    "type": "apoli:resource",
+    "start_value": 0,
+    "persistent": false
+  },
+  "guard_recharge": {
+    "type": "apoli:cooldown",
+    "cooldown": 240,
+    "persistent": false
+  },
+  "amplify_recharge": {
+    "type": "apoli:cooldown",
+    "cooldown": 200,
+    "persistent": false
+  },
+  "transform_recharge": {
+    "type": "apoli:cooldown",
+    "cooldown": 20,
+    "persistent": false
+  },
+  "watchdog": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/weapon_soul_state",
+        "comparison": "==",
+        "compare_to": 1
+      },
+      "if_action": {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:possessing",
+          "bientity_condition": {
+            "type": "apoli:in_entity_set",
+            "set": "soul_eater:demon_weapon/partner"
+          }
+        },
+        "if_action": {
+          "type": "apoli:delay",
+          "ticks": 20,
+          "action": {
+            "type": "apoli:run_function",
+            "function": "soul_eater:demon_weapon/weapon_soul_watchdog"
+          }
+        },
+        "else_action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:modify_resource",
+              "resource": "soul_eater:demon_weapon/weapon_soul_watch",
+              "modifier": {
+                "operation": "set_base",
+                "value": 0
+              }
+            },
+            {
+              "type": "apoli:run_function",
+              "function": "soul_eater:demon_weapon/weapon_soul_revert"
+            }
+          ]
+        }
+      },
+      "else_action": {
+        "type": "apoli:modify_resource",
+        "resource": "soul_eater:demon_weapon/weapon_soul_watch",
+        "modifier": {
+          "operation": "set_base",
+          "value": 0
+        }
+      }
+    }
+  },
+  "transform": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "soul_eater:demon_weapon/weapon_soul_transform_recharge",
+        "comparison": "==",
+        "compare_to": 0
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:trigger_cooldown",
+            "power": "soul_eater:demon_weapon/weapon_soul_transform_recharge"
+          },
+          {
+            "type": "apoli:if_else_list",
+            "actions": [
+              {
+                "condition": {
+                  "type": "apoli:resource",
+                  "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                  "comparison": "==",
+                  "compare_to": 1
+                },
+                "action": {
+                  "type": "apoli:nothing"
+                }
+              },
+              {
+                "condition": {
+                  "type": "apoli:entity_set_size",
+                  "set": "soul_eater:demon_weapon/partner",
+                  "comparison": "==",
+                  "compare_to": 0
+                },
+                "action": {
+                  "type": "apoli:open_gui",
+                  "power": "soul_eater:demon_weapon/soul_bond_panel"
+                }
+              },
+              {
+                "condition": {
+                  "type": "apoli:constant",
+                  "value": true
+                },
+                "action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:demon_weapon/weapon_soul_ok",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "type": "apoli:action_on_entity_set",
+                      "set": "soul_eater:demon_weapon/partner",
+                      "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                          "type": "apoli:modify_resource",
+                          "resource": "soul_eater:demon_weapon/weapon_soul_ok",
+                          "modifier": {
+                            "operation": "set_base",
+                            "value": 1
+                          }
+                        }
+                      },
+                      "bientity_condition": {
+                        "type": "apoli:all_of",
+                        "conditions": [
+                          {
+                            "type": "apoli:distance",
+                            "comparison": "<=",
+                            "compare_to": 8
+                          },
+                          {
+                            "type": "apoli:target_condition",
+                            "condition": {
+                              "type": "apoli:equipped_item",
+                              "equipment_slot": "mainhand",
+                              "item_condition": {
+                                "type": "apoli:empty"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "apoli:if_else",
+                      "condition": {
+                        "type": "apoli:resource",
+                        "resource": "soul_eater:demon_weapon/weapon_soul_ok",
+                        "comparison": "==",
+                        "compare_to": 1
+                      },
+                      "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                          {
+                            "type": "apoli:spawn_particles",
+                            "particle": {
+                              "type": "apoli:custom",
+                              "texture": "soul_eater:textures/particle/soul_spark.png",
+                              "lifetime": 12,
+                              "lifetime_variation": 5,
+                              "size": 0.14,
+                              "size_variation": 0.05,
+                              "end_size": 0.0,
+                              "color": "#FFFFFF",
+                              "end_color": "#BFE8FF00",
+                              "gravity": 0.01,
+                              "friction": 0.88,
+                              "frames": 4,
+                              "frame_layout": "horizontal",
+                              "color_variation": 0.05,
+                              "emissive": true,
+                              "blend": "additive",
+                              "physics": false,
+                              "alpha_bleed": true
+                            },
+                            "count": 18,
+                            "offset_y": 1.0,
+                            "spread": {
+                              "x": 0.4,
+                              "y": 0.8,
+                              "z": 0.4
+                            },
+                            "speed": 0.15
+                          },
+                          {
+                            "type": "apoli:spawn_particles",
+                            "particle": {
+                              "type": "apoli:custom",
+                              "texture": "soul_eater:textures/particle/wave_ring.png",
+                              "lifetime": 6,
+                              "size": 0.4,
+                              "end_size": 2.4,
+                              "color": "#FFFFFF",
+                              "end_color": "#BFE8FF00",
+                              "frames": 4,
+                              "frame_layout": "horizontal",
+                              "facing": "horizontal",
+                              "easing": "ease_out_quad",
+                              "emissive": true,
+                              "blend": "additive",
+                              "physics": false,
+                              "alpha_bleed": true
+                            },
+                            "count": 1,
+                            "offset_y": 1.0,
+                            "spread": 0.0
+                          },
+                          {
+                            "type": "apoli:play_sound",
+                            "sound": "minecraft:block.respawn_anchor.charge",
+                            "volume": 0.8,
+                            "pitch": 1.6
+                          },
+                          {
+                            "type": "apoli:modify_resource",
+                            "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                            "modifier": {
+                              "operation": "set_base",
+                              "value": 1
+                            }
+                          },
+                          {
+                            "type": "apoli:modify_resource",
+                            "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+                            "modifier": {
+                              "operation": "set_base",
+                              "value": 0
+                            }
+                          },
+                          {
+                            "type": "apoli:modify_resource",
+                            "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+                            "modifier": {
+                              "operation": "set_base",
+                              "value": 0
+                            }
+                          },
+                          {
+                            "type": "apoli:action_on_entity_set",
+                            "set": "soul_eater:demon_weapon/partner",
+                            "bientity_action": {
+                              "type": "apoli:and",
+                              "actions": [
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 1
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7711,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:1}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/scythe_damage",
+                                                "amount": 6.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/scythe_speed",
+                                                "amount": -2.9,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7711,SoulEaterWeapon:1b,Form:1,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:6.0d,Operation:0,UUID:[I;1397059397,1,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.9d,Operation:0,UUID:[I;1397059397,1,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.scythe",
+                                          "color": "#FF4A5A"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 2
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7712,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:2}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/gun_damage",
+                                                "amount": 3.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/gun_speed",
+                                                "amount": -2.2,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7712,SoulEaterWeapon:1b,Form:2,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:3.0d,Operation:0,UUID:[I;1397059397,2,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.2d,Operation:0,UUID:[I;1397059397,2,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.gun",
+                                          "color": "#9FD8FF"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 3
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7713,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:3}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/sword_damage",
+                                                "amount": 5.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/sword_speed",
+                                                "amount": -2.4,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7713,SoulEaterWeapon:1b,Form:3,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:5.0d,Operation:0,UUID:[I;1397059397,3,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.4d,Operation:0,UUID:[I;1397059397,3,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.sword",
+                                          "color": "#F4F4F4"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 4
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7714,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:4}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/shuriken_damage",
+                                                "amount": 4.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/shuriken_speed",
+                                                "amount": -2.2,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7714,SoulEaterWeapon:1b,Form:4,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:4.0d,Operation:0,UUID:[I;1397059397,4,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.2d,Operation:0,UUID:[I;1397059397,4,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.shuriken",
+                                          "color": "#E6E6F0"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 5
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7715,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:5}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/spear_damage",
+                                                "amount": 5.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/spear_speed",
+                                                "amount": -2.7,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7715,SoulEaterWeapon:1b,Form:5,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:5.0d,Operation:0,UUID:[I;1397059397,5,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.7d,Operation:0,UUID:[I;1397059397,5,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.spear",
+                                          "color": "#7FD4FF"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 6
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7716,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:6}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/bo_staff_damage",
+                                                "amount": 4.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/bo_staff_speed",
+                                                "amount": -2.2,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7716,SoulEaterWeapon:1b,Form:6,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:4.0d,Operation:0,UUID:[I;1397059397,6,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.2d,Operation:0,UUID:[I;1397059397,6,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.bo_staff",
+                                          "color": "#FFC24A"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 7
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7717,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:7}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/ninja_sword_damage",
+                                                "amount": 5.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/ninja_sword_speed",
+                                                "amount": -2.2,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7717,SoulEaterWeapon:1b,Form:7,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:5.0d,Operation:0,UUID:[I;1397059397,7,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.2d,Operation:0,UUID:[I;1397059397,7,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.ninja_sword",
+                                          "color": "#B9A6FF"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 8
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7718,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:8}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/smoke_bomb_damage",
+                                                "amount": 2.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/smoke_bomb_speed",
+                                                "amount": -2.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7718,SoulEaterWeapon:1b,Form:8,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:2.0d,Operation:0,UUID:[I;1397059397,8,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.0d,Operation:0,UUID:[I;1397059397,8,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.smoke_bomb",
+                                          "color": "#9AA0AA"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 9
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7719,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:9}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/uncanny_sword_damage",
+                                                "amount": 6.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/uncanny_sword_speed",
+                                                "amount": -2.4,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7719,SoulEaterWeapon:1b,Form:9,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:6.0d,Operation:0,UUID:[I;1397059397,9,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.4d,Operation:0,UUID:[I;1397059397,9,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.uncanny_sword",
+                                          "color": "#7A3CFF"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 10
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7720,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:10}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/chain_sword_damage",
+                                                "amount": 5.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/chain_sword_speed",
+                                                "amount": -2.5,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7720,SoulEaterWeapon:1b,Form:10,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:5.0d,Operation:0,UUID:[I;1397059397,10,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.5d,Operation:0,UUID:[I;1397059397,10,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.chain_sword",
+                                          "color": "#FF8A3D"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 11
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7721,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:11}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/trident_damage",
+                                                "amount": 5.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/trident_speed",
+                                                "amount": -2.6,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7721,SoulEaterWeapon:1b,Form:11,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:5.0d,Operation:0,UUID:[I;1397059397,11,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.6d,Operation:0,UUID:[I;1397059397,11,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.trident",
+                                          "color": "#4AE0D0"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:if_else",
+                                  "condition": {
+                                    "type": "apoli:actor_condition",
+                                    "condition": {
+                                      "type": "apoli:resource",
+                                      "resource": "soul_eater:demon_weapon/weapon_soul_form",
+                                      "comparison": "==",
+                                      "compare_to": 12
+                                    }
+                                  },
+                                  "if_action": {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                      "type": "apoli:conjure_equipment",
+                                      "slot": "mainhand",
+                                      "item": {
+                                        "item": "minecraft:echo_shard",
+                                        "amount": 1,
+                                        "components": {
+                                          "minecraft:custom_model_data": 7722,
+                                          "minecraft:custom_data": "{SoulEaterWeapon:1b,Form:12}",
+                                          "minecraft:max_stack_size": 1,
+                                          "minecraft:rarity": "epic",
+                                          "minecraft:attribute_modifiers": {
+                                            "modifiers": [
+                                              {
+                                                "type": "minecraft:generic.attack_damage",
+                                                "id": "soul_eater:weapon/bow_damage",
+                                                "amount": 2.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              },
+                                              {
+                                                "type": "minecraft:generic.attack_speed",
+                                                "id": "soul_eater:weapon/bow_speed",
+                                                "amount": -2.0,
+                                                "operation": "add_value",
+                                                "slot": "mainhand"
+                                              }
+                                            ],
+                                            "show_in_tooltip": true
+                                          }
+                                        },
+                                        "tag": "{CustomModelData:7722,SoulEaterWeapon:1b,Form:12,AttributeModifiers:[{AttributeName:\"minecraft:generic.attack_damage\",Name:\"soul_eater_damage\",Amount:2.0d,Operation:0,UUID:[I;1397059397,12,1095521093,1953066081],Slot:\"mainhand\"},{AttributeName:\"minecraft:generic.attack_speed\",Name:\"soul_eater_speed\",Amount:-2.0d,Operation:0,UUID:[I;1397059397,12,1095521093,1953066082],Slot:\"mainhand\"}]}",
+                                        "name": {
+                                          "translate": "item.soul_eater.weapon.bow",
+                                          "color": "#BFF6FF"
+                                        }
+                                      },
+                                      "lock": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "apoli:target_action",
+                                  "action": {
+                                    "type": "apoli:and",
+                                    "actions": [
+                                      {
+                                        "type": "apoli:modify_resource",
+                                        "resource": "soul_eater:meister/meister_soul_wielding",
+                                        "modifier": {
+                                          "operation": "set_base",
+                                          "value": "actor_resource(soul_eater:demon_weapon/weapon_soul_form)"
+                                        }
+                                      },
+                                      {
+                                        "type": "apoli:modify_resource",
+                                        "resource": "soul_eater:meister/meister_soul_combo",
+                                        "modifier": {
+                                          "operation": "set_base",
+                                          "value": 0
+                                        }
+                                      },
+                                      {
+                                        "type": "apoli:modify_resource",
+                                        "resource": "soul_eater:meister/meister_soul_presses",
+                                        "modifier": {
+                                          "operation": "set_base",
+                                          "value": 0
+                                        }
+                                      },
+                                      {
+                                        "type": "apoli:modify_resource",
+                                        "resource": "soul_eater:meister/meister_soul_pattern",
+                                        "modifier": {
+                                          "operation": "set_base",
+                                          "value": 0
+                                        }
+                                      },
+                                      {
+                                        "type": "apoli:run_function",
+                                        "function": "soul_eater:meister/meister_soul_begin"
+                                      },
+                                      {
+                                        "type": "apoli:spawn_particles",
+                                        "particle": {
+                                          "type": "apoli:custom",
+                                          "texture": "soul_eater:textures/particle/soul_spark.png",
+                                          "lifetime": 12,
+                                          "lifetime_variation": 5,
+                                          "size": 0.14,
+                                          "size_variation": 0.05,
+                                          "end_size": 0.0,
+                                          "color": "#FFFFFF",
+                                          "end_color": "#BFE8FF00",
+                                          "gravity": 0.01,
+                                          "friction": 0.88,
+                                          "frames": 4,
+                                          "frame_layout": "horizontal",
+                                          "color_variation": 0.05,
+                                          "emissive": true,
+                                          "blend": "additive",
+                                          "physics": false,
+                                          "alpha_bleed": true
+                                        },
+                                        "count": 18,
+                                        "offset_y": 1.0,
+                                        "spread": {
+                                          "x": 0.4,
+                                          "y": 0.8,
+                                          "z": 0.4
+                                        },
+                                        "speed": 0.15
+                                      },
+                                      {
+                                        "type": "apoli:spawn_particles",
+                                        "particle": {
+                                          "type": "apoli:custom",
+                                          "texture": "soul_eater:textures/particle/wave_ring.png",
+                                          "lifetime": 6,
+                                          "size": 0.4,
+                                          "end_size": 2.4,
+                                          "color": "#FFFFFF",
+                                          "end_color": "#BFE8FF00",
+                                          "frames": 4,
+                                          "frame_layout": "horizontal",
+                                          "facing": "horizontal",
+                                          "easing": "ease_out_quad",
+                                          "emissive": true,
+                                          "blend": "additive",
+                                          "physics": false,
+                                          "alpha_bleed": true
+                                        },
+                                        "count": 1,
+                                        "offset_y": 1.0,
+                                        "spread": 0.0
+                                      },
+                                      {
+                                        "type": "apoli:play_sound",
+                                        "sound": "minecraft:item.armor.equip_netherite",
+                                        "volume": 1.0,
+                                        "pitch": 1.2
+                                      },
+                                      {
+                                        "type": "apoli:text",
+                                        "bar": "actionbar",
+                                        "text": {
+                                          "translate": "soul_eater.wield.meister",
+                                          "color": "#BFE8FF"
+                                        },
+                                        "fadein": 2,
+                                        "duration": 50,
+                                        "fadeout": 10
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "apoli:possess",
+                                  "end_action": {
+                                    "type": "apoli:actor_action",
+                                    "action": {
+                                      "type": "apoli:if_else",
+                                      "condition": {
+                                        "type": "apoli:all_of",
+                                        "conditions": [
+                                          {
+                                            "type": "apoli:resource",
+                                            "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                                            "comparison": "==",
+                                            "compare_to": 1
+                                          },
+                                          {
+                                            "type": "apoli:resource",
+                                            "resource": "soul_eater:demon_weapon/weapon_soul_rebind",
+                                            "comparison": "==",
+                                            "compare_to": 0
+                                          }
+                                        ]
+                                      },
+                                      "if_action": {
+                                        "type": "apoli:run_function",
+                                        "function": "soul_eater:demon_weapon/weapon_soul_revert"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "apoli:run_function",
+                            "function": "soul_eater:demon_weapon/soul_bond_mirror"
+                          },
+                          {
+                            "type": "apoli:if_else",
+                            "condition": {
+                              "type": "apoli:resource",
+                              "resource": "soul_eater:demon_weapon/weapon_soul_watch",
+                              "comparison": "==",
+                              "compare_to": 0
+                            },
+                            "if_action": {
+                              "type": "apoli:and",
+                              "actions": [
+                                {
+                                  "type": "apoli:modify_resource",
+                                  "resource": "soul_eater:demon_weapon/weapon_soul_watch",
+                                  "modifier": {
+                                    "operation": "set_base",
+                                    "value": 1
+                                  }
+                                },
+                                {
+                                  "type": "apoli:delay",
+                                  "ticks": 20,
+                                  "action": {
+                                    "type": "apoli:run_function",
+                                    "function": "soul_eater:demon_weapon/weapon_soul_watchdog"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "apoli:delay",
+                            "ticks": 60,
+                            "action": {
+                              "type": "apoli:if_else",
+                              "condition": {
+                                "type": "apoli:resource",
+                                "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                                "comparison": "==",
+                                "compare_to": 1
+                              },
+                              "if_action": {
+                                "type": "apoli:text",
+                                "bar": "actionbar",
+                                "text": {
+                                  "translate": "soul_eater.wield.weapon",
+                                  "with": [
+                                    {
+                                      "keybind": "key.sneak"
+                                    },
+                                    {
+                                      "keybind": "key.origins.primary_active"
+                                    },
+                                    {
+                                      "keybind": "key.origins.secondary_active"
+                                    }
+                                  ],
+                                  "color": "#BFE8FF"
+                                },
+                                "fadein": 2,
+                                "duration": 80,
+                                "fadeout": 10
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "else_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                          {
+                            "type": "apoli:text",
+                            "bar": "actionbar",
+                            "text": {
+                              "translate": "soul_eater.wield.too_far",
+                              "color": "#FFB070"
+                            },
+                            "fadein": 2,
+                            "duration": 50,
+                            "fadeout": 10
+                          },
+                          {
+                            "type": "apoli:open_gui",
+                            "power": "soul_eater:demon_weapon/soul_bond_panel"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "revert": {
+    "type": "apoli:function",
+    "parameters": [],
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:run_function",
+          "function": "soul_eater:demon_weapon/resonance_cancel"
+        },
+        {
+          "type": "apoli:end_possession"
+        },
+        {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:health",
+            "comparison": ">",
+            "compare_to": 0
+          },
+          "if_action": {
+            "type": "apoli:teleport",
+            "x": 1.1,
+            "space": "local_horizontal_normalized",
+            "landing_block_condition": {
+              "type": "apoli:movement_blocking"
+            },
+            "landing_condition": {
+              "type": "apoli:block_collision",
+              "inverted": true
+            },
+            "fail_action": {
+              "type": "apoli:teleport",
+              "x": -1.1,
+              "space": "local_horizontal_normalized",
+              "landing_block_condition": {
+                "type": "apoli:movement_blocking"
+              },
+              "landing_condition": {
+                "type": "apoli:block_collision",
+                "inverted": true
+              }
+            }
+          }
+        },
+        {
+          "type": "apoli:action_on_entity_set",
+          "set": "soul_eater:demon_weapon/partner",
+          "bientity_action": {
+            "type": "apoli:target_action",
+            "action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:inventory_action",
+                  "operation": "replace",
+                  "item_condition": {
+                    "type": "apoli:nbt",
+                    "nbt": "{SoulEaterWeapon:1b}"
+                  },
+                  "stack": {
+                    "item": "minecraft:air"
+                  }
+                },
+                {
+                  "type": "apoli:modify_resource",
+                  "resource": "soul_eater:meister/meister_soul_wielding",
+                  "modifier": {
+                    "operation": "set_base",
+                    "value": 0
+                  }
+                },
+                {
+                  "type": "apoli:modify_resource",
+                  "resource": "soul_eater:meister/meister_soul_anim",
+                  "modifier": {
+                    "operation": "set_base",
+                    "value": 0
+                  }
+                },
+                {
+                  "type": "apoli:modify_resource",
+                  "resource": "soul_eater:meister/meister_soul_combo",
+                  "modifier": {
+                    "operation": "set_base",
+                    "value": 0
+                  }
+                },
+                {
+                  "type": "apoli:modify_resource",
+                  "resource": "soul_eater:meister/meister_soul_presses",
+                  "modifier": {
+                    "operation": "set_base",
+                    "value": 0
+                  }
+                },
+                {
+                  "type": "apoli:modify_resource",
+                  "resource": "soul_eater:meister/meister_soul_pattern",
+                  "modifier": {
+                    "operation": "set_base",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "apoli:custom",
+            "texture": "soul_eater:textures/particle/soul_spark.png",
+            "lifetime": 12,
+            "lifetime_variation": 5,
+            "size": 0.14,
+            "size_variation": 0.05,
+            "end_size": 0.0,
+            "color": "#FFFFFF",
+            "end_color": "#BFE8FF00",
+            "gravity": 0.01,
+            "friction": 0.88,
+            "frames": 4,
+            "frame_layout": "horizontal",
+            "color_variation": 0.05,
+            "emissive": true,
+            "blend": "additive",
+            "physics": false,
+            "alpha_bleed": true
+          },
+          "count": 18,
+          "offset_y": 1.0,
+          "spread": {
+            "x": 0.4,
+            "y": 0.8,
+            "z": 0.4
+          },
+          "speed": 0.15
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "apoli:custom",
+            "texture": "soul_eater:textures/particle/wave_ring.png",
+            "lifetime": 6,
+            "size": 0.4,
+            "end_size": 2.4,
+            "color": "#FFFFFF",
+            "end_color": "#BFE8FF00",
+            "frames": 4,
+            "frame_layout": "horizontal",
+            "facing": "horizontal",
+            "easing": "ease_out_quad",
+            "emissive": true,
+            "blend": "additive",
+            "physics": false,
+            "alpha_bleed": true
+          },
+          "count": 1,
+          "offset_y": 1.0,
+          "spread": 0.0
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:block.respawn_anchor.deplete",
+          "volume": 0.7,
+          "pitch": 1.6
+        }
+      ]
+    }
+  },
+  "join": {
+    "type": "apoli:action_on_callback",
+    "entity_action_added": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_watch",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/resonance_mode",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/weapon_soul_state",
+            "comparison": "==",
+            "compare_to": 1
+          },
+          "if_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:modify_resource",
+                "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                "modifier": {
+                  "operation": "set_base",
+                  "value": 0
+                }
+              },
+              {
+                "type": "apoli:end_possession"
+              },
+              {
+                "type": "apoli:action_on_entity_set",
+                "set": "soul_eater:demon_weapon/partner",
+                "bientity_action": {
+                  "type": "apoli:target_action",
+                  "action": {
+                    "type": "apoli:and",
+                    "actions": [
+                      {
+                        "type": "apoli:inventory_action",
+                        "operation": "replace",
+                        "item_condition": {
+                          "type": "apoli:nbt",
+                          "nbt": "{SoulEaterWeapon:1b}"
+                        },
+                        "stack": {
+                          "item": "minecraft:air"
+                        }
+                      },
+                      {
+                        "type": "apoli:modify_resource",
+                        "resource": "soul_eater:meister/meister_soul_wielding",
+                        "modifier": {
+                          "operation": "set_base",
+                          "value": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "entity_action_respawned": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_watch",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:modify_resource",
+          "resource": "soul_eater:demon_weapon/resonance_mode",
+          "modifier": {
+            "operation": "set_base",
+            "value": 0
+          }
+        },
+        {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:resource",
+            "resource": "soul_eater:demon_weapon/weapon_soul_state",
+            "comparison": "==",
+            "compare_to": 1
+          },
+          "if_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:modify_resource",
+                "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                "modifier": {
+                  "operation": "set_base",
+                  "value": 0
+                }
+              },
+              {
+                "type": "apoli:end_possession"
+              },
+              {
+                "type": "apoli:action_on_entity_set",
+                "set": "soul_eater:demon_weapon/partner",
+                "bientity_action": {
+                  "type": "apoli:target_action",
+                  "action": {
+                    "type": "apoli:and",
+                    "actions": [
+                      {
+                        "type": "apoli:inventory_action",
+                        "operation": "replace",
+                        "item_condition": {
+                          "type": "apoli:nbt",
+                          "nbt": "{SoulEaterWeapon:1b}"
+                        },
+                        "stack": {
+                          "item": "minecraft:air"
+                        }
+                      },
+                      {
+                        "type": "apoli:modify_resource",
+                        "resource": "soul_eater:meister/meister_soul_wielding",
+                        "modifier": {
+                          "operation": "set_base",
+                          "value": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "hidden_body": {
+    "type": "apoli:invisibility",
+    "render_armor": false,
+    "render_held_items": false,
+    "render_outline": false,
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "soul_eater:demon_weapon/weapon_soul_state",
+      "comparison": "==",
+      "compare_to": 1
+    }
+  },
+  "untouchable": {
+    "type": "apoli:invulnerability",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "soul_eater:demon_weapon/weapon_soul_state",
+      "comparison": "==",
+      "compare_to": 1
+    },
+    "damage_condition": {
+      "type": "apoli:or",
+      "conditions": [
+        {
+          "type": "apoli:in_tag",
+          "tag": "minecraft:bypasses_invulnerability"
+        },
+        {
+          "type": "apoli:type",
+          "damage_type": "soul_eater:rejection"
+        }
+      ],
+      "inverted": true
+    }
+  },
+  "sneak_out": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.sneak"
+    },
+    "cooldown": 0,
+    "entity_action": {
+      "type": "apoli:run_function",
+      "function": "soul_eater:demon_weapon/weapon_soul_revert"
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "soul_eater:demon_weapon/weapon_soul_state",
+      "comparison": "==",
+      "compare_to": 1
+    }
+  },
+  "bond_panel": {
+    "type": "apoli:action_on_key_press",
+    "key": {
+      "key": "key.origins.secondary_active"
+    },
+    "cooldown": 0,
+    "entity_action": {
+      "type": "apoli:open_gui",
+      "power": "soul_eater:demon_weapon/soul_bond_panel"
+    },
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:sneaking",
+          "inverted": true
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "solo_arm_items": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_item",
+        "type": "visible",
+        "value": 0
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": ">=",
+          "compare_to": 1
+        }
+      ]
+    }
+  },
+  "solo_arm_items_left": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "left_item",
+        "type": "visible",
+        "value": 0
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": "==",
+          "compare_to": 2
+        }
+      ]
+    }
+  },
+  "solo_arm_view": {
+    "type": "apoli:show_both_arms",
+    "main_hand": true,
+    "off_hand": false,
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": "==",
+          "compare_to": 1
+        }
+      ]
+    }
+  },
+  "solo_arm_view_both": {
+    "type": "apoli:show_both_arms",
+    "main_hand": true,
+    "off_hand": true,
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+          "comparison": "==",
+          "compare_to": 2
+        }
+      ]
+    }
+  },
+  "death_title": {
+    "type": "apoli:modify_label_render",
+    "tick_rate": 100,
+    "priority": 1,
+    "text": {
+      "text": "",
+      "extra": [
+        {
+          "selector": "@s"
+        },
+        {
+          "text": " "
+        },
+        {
+          "translate": "soul_eater.title.death_weapon",
+          "color": "#FF3B4E"
+        }
+      ]
+    },
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_death",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_slash_h": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -12.256,
+              -1.11,
+              -6.219
+            ],
+            "value": 1
+          },
+          {
+            "time": 2,
+            "target": [
+              -12.256,
+              -1.11,
+              -6.219
+            ]
+          },
+          {
+            "time": 5,
+            "target": [
+              -3.109,
+              -0.836,
+              -9.454
+            ]
+          },
+          {
+            "time": 8,
+            "target": [
+              3.712,
+              0.416,
+              -4.752
+            ]
+          },
+          {
+            "time": 10,
+            "target": [
+              3.712,
+              0.416,
+              -4.752
+            ]
+          },
+          {
+            "time": 11,
+            "value": 1
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.5862
+          },
+          {
+            "time": 2,
+            "value": -1.5862
+          },
+          {
+            "time": 3,
+            "value": -1.8574
+          },
+          {
+            "time": 4,
+            "value": -2.3183
+          },
+          {
+            "time": 5,
+            "value": -2.588
+          },
+          {
+            "time": 6,
+            "value": -2.628
+          },
+          {
+            "time": 8,
+            "value": -2.7679
+          },
+          {
+            "time": 11,
+            "value": -2.7679
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.062
+          },
+          {
+            "time": 2,
+            "value": -0.062
+          },
+          {
+            "time": 3,
+            "value": -0.09
+          },
+          {
+            "time": 4,
+            "value": -0.1383
+          },
+          {
+            "time": 5,
+            "value": -0.1451
+          },
+          {
+            "time": 6,
+            "value": -0.13
+          },
+          {
+            "time": 7,
+            "value": -0.045
+          },
+          {
+            "time": 8,
+            "value": 0.012
+          },
+          {
+            "time": 11,
+            "value": 0.012
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.3123
+          },
+          {
+            "time": 2,
+            "value": -1.3123
+          },
+          {
+            "time": 3,
+            "value": -1.3483
+          },
+          {
+            "time": 4,
+            "value": -1.4506
+          },
+          {
+            "time": 5,
+            "value": -1.5263
+          },
+          {
+            "time": 6,
+            "value": -1.5569
+          },
+          {
+            "time": 7,
+            "value": -1.6123
+          },
+          {
+            "time": 8,
+            "value": -1.6424
+          },
+          {
+            "time": 11,
+            "value": -1.6424
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "body",
+        "type": "yaw",
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 2,
+            "value": 0.35
+          },
+          {
+            "time": 8,
+            "value": -0.45
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_slash_v": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -5.0,
+              -7.878,
+              -1.852
+            ],
+            "value": 1
+          },
+          {
+            "time": 3,
+            "target": [
+              -5.0,
+              -7.878,
+              -1.852
+            ]
+          },
+          {
+            "time": 6,
+            "target": [
+              -4.019,
+              3.962,
+              -9.808
+            ]
+          },
+          {
+            "time": 9,
+            "target": [
+              -4.019,
+              3.962,
+              -9.808
+            ]
+          },
+          {
+            "time": 10,
+            "value": 1
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.7512
+          },
+          {
+            "time": 3,
+            "value": -1.7512
+          },
+          {
+            "time": 4,
+            "value": -2.1703
+          },
+          {
+            "time": 5,
+            "value": -2.7163
+          },
+          {
+            "time": 6,
+            "value": -3.142
+          },
+          {
+            "time": 10,
+            "value": -3.142
+          },
+          {
+            "time": 14,
+            "value": -6.2832
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.0843
+          },
+          {
+            "time": 3,
+            "value": -0.0843
+          },
+          {
+            "time": 5,
+            "value": -0.2197
+          },
+          {
+            "time": 6,
+            "value": -0.1974
+          },
+          {
+            "time": 10,
+            "value": -0.1974
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.5648
+          },
+          {
+            "time": 3,
+            "value": 0.5648
+          },
+          {
+            "time": 4,
+            "value": 0.29
+          },
+          {
+            "time": 5,
+            "value": 0.0286
+          },
+          {
+            "time": 6,
+            "value": -0.04
+          },
+          {
+            "time": 10,
+            "value": -0.04
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "body",
+        "type": "pitch",
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 3,
+            "value": -0.15
+          },
+          {
+            "time": 6,
+            "value": 0.25
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 2
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_thrust": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -8.178,
+              2.0,
+              9.534
+            ],
+            "value": 1
+          },
+          {
+            "time": 3,
+            "target": [
+              -8.178,
+              2.0,
+              9.534
+            ]
+          },
+          {
+            "time": 5,
+            "target": [
+              -3.37,
+              0.37,
+              -9.782
+            ]
+          },
+          {
+            "time": 9,
+            "target": [
+              -3.37,
+              0.37,
+              -9.782
+            ]
+          },
+          {
+            "time": 10,
+            "value": 1
+          },
+          {
+            "time": 13,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.2618
+          },
+          {
+            "time": 3,
+            "value": 0.2743
+          },
+          {
+            "time": 4,
+            "value": 1.8532
+          },
+          {
+            "time": 5,
+            "value": 3.2631
+          },
+          {
+            "time": 9,
+            "value": 3.2838
+          },
+          {
+            "time": 10,
+            "value": 3.2838
+          },
+          {
+            "time": 13,
+            "value": 6.2832
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.2221
+          },
+          {
+            "time": 3,
+            "value": 0.2221
+          },
+          {
+            "time": 4,
+            "value": 0.0
+          },
+          {
+            "time": 5,
+            "value": -0.2625
+          },
+          {
+            "time": 10,
+            "value": -0.2625
+          },
+          {
+            "time": 13,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0
+          },
+          {
+            "time": 3,
+            "value": 0.0
+          },
+          {
+            "time": 4,
+            "value": 0.1589
+          },
+          {
+            "time": 5,
+            "value": 0.0444
+          },
+          {
+            "time": 10,
+            "value": 0.0444
+          },
+          {
+            "time": 13,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "left_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              3.37,
+              3.63,
+              -9.782
+            ],
+            "value": 1
+          },
+          {
+            "time": 9,
+            "target": [
+              3.37,
+              3.63,
+              -9.782
+            ]
+          },
+          {
+            "time": 10,
+            "value": 1
+          },
+          {
+            "time": 13,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "body",
+        "type": "pitch",
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 5,
+            "value": 0.2
+          },
+          {
+            "time": 9,
+            "value": 0.2
+          },
+          {
+            "time": 13,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 3
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_spin": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -14.318,
+              -0.662,
+              -2.662
+            ],
+            "value": 1
+          },
+          {
+            "time": 8,
+            "target": [
+              -14.318,
+              -0.662,
+              -2.662
+            ]
+          },
+          {
+            "time": 9,
+            "value": 1
+          },
+          {
+            "time": 10,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -2.5065
+          },
+          {
+            "time": 9,
+            "value": -2.5065
+          },
+          {
+            "time": 10,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.1768
+          },
+          {
+            "time": 9,
+            "value": -0.1768
+          },
+          {
+            "time": 10,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.5331
+          },
+          {
+            "time": 9,
+            "value": -1.5331
+          },
+          {
+            "time": 10,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "whole",
+        "type": "yaw",
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 8,
+            "value": -6.2832
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 4
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_sweep_low": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -12.312,
+              6.875,
+              -4.875
+            ],
+            "value": 1
+          },
+          {
+            "time": 9,
+            "target": [
+              -12.312,
+              6.875,
+              -4.875
+            ]
+          },
+          {
+            "time": 10,
+            "value": 1
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -2.4809
+          },
+          {
+            "time": 10,
+            "value": -2.4809
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.1192
+          },
+          {
+            "time": 10,
+            "value": 0.1192
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.88
+          },
+          {
+            "time": 10,
+            "value": -1.88
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "whole",
+        "type": "yaw",
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 9,
+            "value": -6.2832
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "body",
+        "type": "pitch",
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 2,
+            "value": 0.35
+          },
+          {
+            "time": 9,
+            "value": 0.35
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 5
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_uppercut": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -3.763,
+              6.948,
+              -8.659
+            ],
+            "value": 1
+          },
+          {
+            "time": 3,
+            "target": [
+              -3.763,
+              6.948,
+              -8.659
+            ]
+          },
+          {
+            "time": 6,
+            "target": [
+              -4.443,
+              -7.462,
+              -3.34
+            ]
+          },
+          {
+            "time": 9,
+            "target": [
+              -4.443,
+              -7.462,
+              -3.34
+            ]
+          },
+          {
+            "time": 10,
+            "value": 1
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.3623
+          },
+          {
+            "time": 3,
+            "value": 0.3623
+          },
+          {
+            "time": 4,
+            "value": 0.2333
+          },
+          {
+            "time": 5,
+            "value": 0.4295
+          },
+          {
+            "time": 6,
+            "value": 0.287
+          },
+          {
+            "time": 10,
+            "value": 0.287
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 2.7507
+          },
+          {
+            "time": 3,
+            "value": 2.7507
+          },
+          {
+            "time": 4,
+            "value": 2.7226
+          },
+          {
+            "time": 6,
+            "value": 2.996
+          },
+          {
+            "time": 10,
+            "value": 2.996
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.2369
+          },
+          {
+            "time": 3,
+            "value": -0.2369
+          },
+          {
+            "time": 4,
+            "value": -0.1239
+          },
+          {
+            "time": 5,
+            "value": 0.3066
+          },
+          {
+            "time": 6,
+            "value": 0.4433
+          },
+          {
+            "time": 10,
+            "value": 0.4433
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "body",
+        "type": "pitch",
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 3,
+            "value": 0.2
+          },
+          {
+            "time": 6,
+            "value": -0.2
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 6
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_throw": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -5.689,
+              -7.64,
+              2.754
+            ],
+            "value": 1
+          },
+          {
+            "time": 4,
+            "target": [
+              -5.689,
+              -7.64,
+              2.754
+            ]
+          },
+          {
+            "time": 7,
+            "target": [
+              -3.416,
+              -2.752,
+              -8.712
+            ]
+          },
+          {
+            "time": 10,
+            "target": [
+              -3.416,
+              -2.752,
+              -8.712
+            ]
+          },
+          {
+            "time": 11,
+            "value": 1
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.2391
+          },
+          {
+            "time": 4,
+            "value": -1.2391
+          },
+          {
+            "time": 5,
+            "value": -1.4321
+          },
+          {
+            "time": 6,
+            "value": -2.0287
+          },
+          {
+            "time": 7,
+            "value": -2.2665
+          },
+          {
+            "time": 11,
+            "value": -2.2665
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0304
+          },
+          {
+            "time": 4,
+            "value": 0.0304
+          },
+          {
+            "time": 5,
+            "value": 0.0
+          },
+          {
+            "time": 6,
+            "value": 0.2364
+          },
+          {
+            "time": 7,
+            "value": 0.257
+          },
+          {
+            "time": 11,
+            "value": 0.257
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 3.0309
+          },
+          {
+            "time": 4,
+            "value": 3.0309
+          },
+          {
+            "time": 5,
+            "value": 3.8916
+          },
+          {
+            "time": 6,
+            "value": 3.3902
+          },
+          {
+            "time": 7,
+            "value": 3.284
+          },
+          {
+            "time": 11,
+            "value": 3.284
+          },
+          {
+            "time": 14,
+            "value": 6.2832
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "body",
+        "type": "yaw",
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 4,
+            "value": 0.4
+          },
+          {
+            "time": 7,
+            "value": -0.3
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 7
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_guard": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -2.314,
+              -3.372,
+              -8.058
+            ],
+            "value": 1
+          },
+          {
+            "time": 28,
+            "target": [
+              -2.314,
+              -3.372,
+              -8.058
+            ]
+          },
+          {
+            "time": 29,
+            "value": 1
+          },
+          {
+            "time": 34,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.9223
+          },
+          {
+            "time": 1,
+            "value": -1.998
+          },
+          {
+            "time": 2,
+            "value": -1.9538
+          },
+          {
+            "time": 3,
+            "value": -1.8268
+          },
+          {
+            "time": 29,
+            "value": -1.8268
+          },
+          {
+            "time": 34,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.3673
+          },
+          {
+            "time": 1,
+            "value": -0.1502
+          },
+          {
+            "time": 2,
+            "value": 0.3013
+          },
+          {
+            "time": 3,
+            "value": 0.4984
+          },
+          {
+            "time": 29,
+            "value": 0.4984
+          },
+          {
+            "time": 34,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.2476
+          },
+          {
+            "time": 1,
+            "value": 0.5395
+          },
+          {
+            "time": 2,
+            "value": 1.0952
+          },
+          {
+            "time": 3,
+            "value": 1.4174
+          },
+          {
+            "time": 29,
+            "value": 1.4174
+          },
+          {
+            "time": 34,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "left_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              2.314,
+              -3.372,
+              -8.058
+            ],
+            "value": 1
+          },
+          {
+            "time": 28,
+            "target": [
+              2.314,
+              -3.372,
+              -8.058
+            ]
+          },
+          {
+            "time": 29,
+            "value": 1
+          },
+          {
+            "time": 34,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 8
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_raise": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -3.843,
+              -7.831,
+              -1.735
+            ],
+            "value": 1
+          },
+          {
+            "time": 26,
+            "target": [
+              -3.843,
+              -7.831,
+              -1.735
+            ]
+          },
+          {
+            "time": 27,
+            "value": 1
+          },
+          {
+            "time": 30,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -2.7936
+          },
+          {
+            "time": 2,
+            "value": -2.7797
+          },
+          {
+            "time": 6,
+            "value": -2.704
+          },
+          {
+            "time": 7,
+            "value": -2.6958
+          },
+          {
+            "time": 8,
+            "value": -2.7042
+          },
+          {
+            "time": 9,
+            "value": -2.7359
+          },
+          {
+            "time": 10,
+            "value": -2.7945
+          },
+          {
+            "time": 11,
+            "value": -2.8762
+          },
+          {
+            "time": 12,
+            "value": -2.966
+          },
+          {
+            "time": 13,
+            "value": -3.0379
+          },
+          {
+            "time": 14,
+            "value": -3.0636
+          },
+          {
+            "time": 15,
+            "value": -3.0237
+          },
+          {
+            "time": 16,
+            "value": -2.9196
+          },
+          {
+            "time": 17,
+            "value": -2.7901
+          },
+          {
+            "time": 18,
+            "value": -2.704
+          },
+          {
+            "time": 19,
+            "value": -2.7182
+          },
+          {
+            "time": 20,
+            "value": -2.84
+          },
+          {
+            "time": 21,
+            "value": -2.9962
+          },
+          {
+            "time": 22,
+            "value": -3.0636
+          },
+          {
+            "time": 23,
+            "value": -2.9757
+          },
+          {
+            "time": 24,
+            "value": -2.7936
+          },
+          {
+            "time": 27,
+            "value": -2.7936
+          },
+          {
+            "time": 30,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.1628
+          },
+          {
+            "time": 2,
+            "value": -0.1547
+          },
+          {
+            "time": 4,
+            "value": -0.1236
+          },
+          {
+            "time": 5,
+            "value": -0.0947
+          },
+          {
+            "time": 6,
+            "value": -0.0546
+          },
+          {
+            "time": 9,
+            "value": 0.1152
+          },
+          {
+            "time": 10,
+            "value": 0.1633
+          },
+          {
+            "time": 11,
+            "value": 0.184
+          },
+          {
+            "time": 12,
+            "value": 0.1628
+          },
+          {
+            "time": 13,
+            "value": 0.0947
+          },
+          {
+            "time": 15,
+            "value": -0.1152
+          },
+          {
+            "time": 16,
+            "value": -0.1797
+          },
+          {
+            "time": 17,
+            "value": -0.1609
+          },
+          {
+            "time": 18,
+            "value": -0.0546
+          },
+          {
+            "time": 19,
+            "value": 0.0886
+          },
+          {
+            "time": 20,
+            "value": 0.1797
+          },
+          {
+            "time": 21,
+            "value": 0.1429
+          },
+          {
+            "time": 23,
+            "value": -0.1573
+          },
+          {
+            "time": 27,
+            "value": -0.1628
+          },
+          {
+            "time": 30,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 1.0812
+          },
+          {
+            "time": 1,
+            "value": 1.0592
+          },
+          {
+            "time": 2,
+            "value": 0.9932
+          },
+          {
+            "time": 3,
+            "value": 0.8836
+          },
+          {
+            "time": 4,
+            "value": 0.7307
+          },
+          {
+            "time": 5,
+            "value": 0.5353
+          },
+          {
+            "time": 6,
+            "value": 0.298
+          },
+          {
+            "time": 7,
+            "value": 0.0189
+          },
+          {
+            "time": 8,
+            "value": -0.3031
+          },
+          {
+            "time": 9,
+            "value": -0.6706
+          },
+          {
+            "time": 10,
+            "value": -1.0864
+          },
+          {
+            "time": 11,
+            "value": -1.5512
+          },
+          {
+            "time": 12,
+            "value": -2.0604
+          },
+          {
+            "time": 13,
+            "value": -2.6063
+          },
+          {
+            "time": 14,
+            "value": -3.187
+          },
+          {
+            "time": 15,
+            "value": -3.8122
+          },
+          {
+            "time": 16,
+            "value": -4.4932
+          },
+          {
+            "time": 17,
+            "value": -5.224
+          },
+          {
+            "time": 18,
+            "value": -5.9851
+          },
+          {
+            "time": 19,
+            "value": -6.7804
+          },
+          {
+            "time": 20,
+            "value": -7.6348
+          },
+          {
+            "time": 21,
+            "value": -8.5412
+          },
+          {
+            "time": 22,
+            "value": -9.4702
+          },
+          {
+            "time": 23,
+            "value": -10.4452
+          },
+          {
+            "time": 24,
+            "value": -11.4852
+          },
+          {
+            "time": 27,
+            "value": -11.4852
+          },
+          {
+            "time": 30,
+            "value": -12.5664
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "left_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              3.66,
+              -7.38,
+              -3.35
+            ],
+            "value": 1
+          },
+          {
+            "time": 26,
+            "target": [
+              3.66,
+              -7.38,
+              -3.35
+            ]
+          },
+          {
+            "time": 27,
+            "value": 1
+          },
+          {
+            "time": 30,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 9
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_aim": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -4.144,
+              -1.422,
+              -9.411
+            ],
+            "value": 1
+          },
+          {
+            "time": 9,
+            "target": [
+              -4.144,
+              -1.422,
+              -9.411
+            ]
+          },
+          {
+            "time": 10,
+            "value": 1
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.309
+          },
+          {
+            "time": 10,
+            "value": -1.309
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.0
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 10
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_aim_heavy": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -3.307,
+              -1.385,
+              -9.31
+            ],
+            "value": 1
+          },
+          {
+            "time": 30,
+            "target": [
+              -3.307,
+              -1.385,
+              -9.31
+            ]
+          },
+          {
+            "time": 31,
+            "value": 1
+          },
+          {
+            "time": 34,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.309
+          },
+          {
+            "time": 31,
+            "value": -1.309
+          },
+          {
+            "time": 34,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0
+          },
+          {
+            "time": 34,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0
+          },
+          {
+            "time": 34,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "left_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              1.095,
+              -0.928,
+              -8.785
+            ],
+            "value": 1
+          },
+          {
+            "time": 30,
+            "target": [
+              1.095,
+              -0.928,
+              -8.785
+            ]
+          },
+          {
+            "time": 31,
+            "value": 1
+          },
+          {
+            "time": 34,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "x_scale",
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 4,
+            "value": 0.6
+          },
+          {
+            "time": 30,
+            "value": 0.6
+          },
+          {
+            "time": 34,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "y_scale",
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 4,
+            "value": 0.6
+          },
+          {
+            "time": 30,
+            "value": 0.6
+          },
+          {
+            "time": 34,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "z_scale",
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 4,
+            "value": 0.6
+          },
+          {
+            "time": 30,
+            "value": 0.6
+          },
+          {
+            "time": 34,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 11
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_flip": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -9.103,
+              -6.206,
+              -4.103
+            ],
+            "value": 1
+          },
+          {
+            "time": 9,
+            "target": [
+              -9.103,
+              -6.206,
+              -4.103
+            ]
+          },
+          {
+            "time": 10,
+            "value": 1
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -2.5957
+          },
+          {
+            "time": 10,
+            "value": -2.5957
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.0938
+          },
+          {
+            "time": 10,
+            "value": -0.0938
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.7576
+          },
+          {
+            "time": 10,
+            "value": -0.7576
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "whole",
+        "type": "pitch",
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 10,
+            "value": -6.2832
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ],
+        "pivot": [
+          0,
+          12,
+          0
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 12
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_kick": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -9.494,
+              -6.989,
+              0.0
+            ],
+            "value": 1
+          },
+          {
+            "time": 8,
+            "target": [
+              -9.494,
+              -6.989,
+              0.0
+            ]
+          },
+          {
+            "time": 9,
+            "value": 1
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -2.9818
+          },
+          {
+            "time": 9,
+            "value": -2.9818
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.2933
+          },
+          {
+            "time": 9,
+            "value": 0.2933
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 1.3389
+          },
+          {
+            "time": 9,
+            "value": 1.3389
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_leg",
+        "type": "pitch",
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 3,
+            "value": -1.6
+          },
+          {
+            "time": 7,
+            "value": -1.6
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "body",
+        "type": "pitch",
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 3,
+            "value": -0.25
+          },
+          {
+            "time": 7,
+            "value": -0.25
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 13
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_upside_down": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -4.144,
+              -1.422,
+              -9.411
+            ],
+            "value": 1
+          },
+          {
+            "time": 4,
+            "target": [
+              -4.168,
+              -5.486,
+              -6.654
+            ]
+          },
+          {
+            "time": 14,
+            "target": [
+              -4.168,
+              -5.486,
+              -6.654
+            ]
+          },
+          {
+            "time": 15,
+            "value": 1
+          },
+          {
+            "time": 18,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.309
+          },
+          {
+            "time": 15,
+            "value": -1.309
+          },
+          {
+            "time": 18,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0
+          },
+          {
+            "time": 18,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.0
+          },
+          {
+            "time": 18,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "whole",
+        "type": "roll",
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 4,
+            "value": 3.1416
+          },
+          {
+            "time": 14,
+            "value": 3.1416
+          },
+          {
+            "time": 18,
+            "value": 6.2832
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ],
+        "pivot": [
+          0,
+          12,
+          0
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 14
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_backstep": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -4.144,
+              -1.422,
+              -9.411
+            ],
+            "value": 1
+          },
+          {
+            "time": 9,
+            "target": [
+              -4.144,
+              -1.422,
+              -9.411
+            ]
+          },
+          {
+            "time": 10,
+            "value": 1
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.309
+          },
+          {
+            "time": 10,
+            "value": -1.309
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.0
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "body",
+        "type": "pitch",
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 2,
+            "value": -0.3
+          },
+          {
+            "time": 8,
+            "value": -0.3
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 15
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_twirl": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -3.985,
+              -2.061,
+              -9.137
+            ],
+            "value": 1
+          },
+          {
+            "time": 9,
+            "target": [
+              -3.985,
+              -2.061,
+              -9.137
+            ]
+          },
+          {
+            "time": 10,
+            "value": 1
+          },
+          {
+            "time": 12,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.7363
+          },
+          {
+            "time": 1,
+            "value": -1.2375
+          },
+          {
+            "time": 2,
+            "value": -0.8457
+          },
+          {
+            "time": 3,
+            "value": -1.0762
+          },
+          {
+            "time": 4,
+            "value": -1.6483
+          },
+          {
+            "time": 5,
+            "value": -1.7363
+          },
+          {
+            "time": 6,
+            "value": -1.2375
+          },
+          {
+            "time": 7,
+            "value": -0.8457
+          },
+          {
+            "time": 8,
+            "value": -1.0762
+          },
+          {
+            "time": 9,
+            "value": -1.6483
+          },
+          {
+            "time": 10,
+            "value": -1.7363
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.2004
+          },
+          {
+            "time": 1,
+            "value": -0.4642
+          },
+          {
+            "time": 2,
+            "value": -0.0777
+          },
+          {
+            "time": 3,
+            "value": 0.4113
+          },
+          {
+            "time": 4,
+            "value": 0.3307
+          },
+          {
+            "time": 5,
+            "value": -0.2004
+          },
+          {
+            "time": 6,
+            "value": -0.4642
+          },
+          {
+            "time": 7,
+            "value": -0.0777
+          },
+          {
+            "time": 8,
+            "value": 0.4113
+          },
+          {
+            "time": 9,
+            "value": 0.3307
+          },
+          {
+            "time": 10,
+            "value": -0.2004
+          },
+          {
+            "time": 12,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0904
+          },
+          {
+            "time": 1,
+            "value": -1.2268
+          },
+          {
+            "time": 2,
+            "value": -2.4848
+          },
+          {
+            "time": 3,
+            "value": -3.6744
+          },
+          {
+            "time": 4,
+            "value": -5.0369
+          },
+          {
+            "time": 5,
+            "value": -6.1928
+          },
+          {
+            "time": 6,
+            "value": -7.5099
+          },
+          {
+            "time": 7,
+            "value": -8.768
+          },
+          {
+            "time": 8,
+            "value": -9.9575
+          },
+          {
+            "time": 9,
+            "value": -11.3201
+          },
+          {
+            "time": 10,
+            "value": -12.476
+          },
+          {
+            "time": 12,
+            "value": -12.5664
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 16
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_slam": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -3.834,
+              -7.914,
+              -1.166
+            ],
+            "value": 1
+          },
+          {
+            "time": 4,
+            "target": [
+              -3.834,
+              -7.914,
+              -1.166
+            ]
+          },
+          {
+            "time": 7,
+            "target": [
+              -2.303,
+              5.596,
+              -8.989
+            ]
+          },
+          {
+            "time": 11,
+            "target": [
+              -2.303,
+              5.596,
+              -8.989
+            ]
+          },
+          {
+            "time": 12,
+            "value": 1
+          },
+          {
+            "time": 16,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.9349
+          },
+          {
+            "time": 4,
+            "value": -1.9349
+          },
+          {
+            "time": 5,
+            "value": -2.3528
+          },
+          {
+            "time": 6,
+            "value": -2.6209
+          },
+          {
+            "time": 7,
+            "value": -3.0155
+          },
+          {
+            "time": 12,
+            "value": -3.0155
+          },
+          {
+            "time": 16,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.1303
+          },
+          {
+            "time": 4,
+            "value": -0.1303
+          },
+          {
+            "time": 5,
+            "value": -0.3158
+          },
+          {
+            "time": 6,
+            "value": -0.4531
+          },
+          {
+            "time": 7,
+            "value": -0.3703
+          },
+          {
+            "time": 12,
+            "value": -0.3703
+          },
+          {
+            "time": 16,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 1.4358
+          },
+          {
+            "time": 4,
+            "value": 1.4358
+          },
+          {
+            "time": 5,
+            "value": 0.6941
+          },
+          {
+            "time": 6,
+            "value": -0.0145
+          },
+          {
+            "time": 7,
+            "value": -0.1501
+          },
+          {
+            "time": 12,
+            "value": -0.1501
+          },
+          {
+            "time": 16,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "left_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              3.834,
+              -7.914,
+              -1.166
+            ],
+            "value": 1
+          },
+          {
+            "time": 4,
+            "target": [
+              3.834,
+              -7.914,
+              -1.166
+            ]
+          },
+          {
+            "time": 7,
+            "target": [
+              2.303,
+              5.596,
+              -8.989
+            ]
+          },
+          {
+            "time": 11,
+            "target": [
+              2.303,
+              5.596,
+              -8.989
+            ]
+          },
+          {
+            "time": 12,
+            "value": 1
+          },
+          {
+            "time": 16,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "body",
+        "type": "pitch",
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 4,
+            "value": -0.2
+          },
+          {
+            "time": 7,
+            "value": 0.35
+          },
+          {
+            "time": 11,
+            "value": 0.35
+          },
+          {
+            "time": 16,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 17
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_draw": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -5.0,
+              -1.434,
+              -9.445
+            ],
+            "value": 1
+          },
+          {
+            "time": 10,
+            "target": [
+              -5.0,
+              -1.434,
+              -9.445
+            ]
+          },
+          {
+            "time": 11,
+            "value": 1
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.6614
+          },
+          {
+            "time": 11,
+            "value": -1.6614
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.0996
+          },
+          {
+            "time": 11,
+            "value": -0.0996
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0365
+          },
+          {
+            "time": 11,
+            "value": 0.0365
+          },
+          {
+            "time": 14,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "left_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -1.0,
+              1.0,
+              -8.0
+            ],
+            "value": 1
+          },
+          {
+            "time": 3,
+            "target": [
+              -1.0,
+              1.0,
+              -8.0
+            ]
+          },
+          {
+            "time": 7,
+            "target": [
+              6.084,
+              -0.167,
+              -9.753
+            ]
+          },
+          {
+            "time": 10,
+            "target": [
+              6.084,
+              -0.167,
+              -9.753
+            ]
+          },
+          {
+            "time": 11,
+            "value": 1
+          },
+          {
+            "time": 14,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 18
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "anim_draw_heavy": {
+    "type": "apoli:modify_model_parts",
+    "perspectives": [
+      "first_person",
+      "third_person"
+    ],
+    "transformations": [
+      {
+        "model_part": "right_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_in_out_sine",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -5.0,
+              -1.434,
+              -9.445
+            ],
+            "value": 1
+          },
+          {
+            "time": 26,
+            "target": [
+              -5.0,
+              -1.434,
+              -9.445
+            ]
+          },
+          {
+            "time": 27,
+            "value": 1
+          },
+          {
+            "time": 30,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "pitch",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -1.6614
+          },
+          {
+            "time": 27,
+            "value": -1.6614
+          },
+          {
+            "time": 30,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "yaw",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": -0.0996
+          },
+          {
+            "time": 27,
+            "value": -0.0996
+          },
+          {
+            "time": 30,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "right_item",
+        "type": "roll",
+        "easing": "linear",
+        "keyframes": [
+          {
+            "time": 0,
+            "value": 0.0365
+          },
+          {
+            "time": 27,
+            "value": 0.0365
+          },
+          {
+            "time": 30,
+            "value": 0.0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      },
+      {
+        "model_part": "left_arm",
+        "type": "reach",
+        "override_animation": true,
+        "easing": "ease_out_quad",
+        "keyframes": [
+          {
+            "time": 0,
+            "target": [
+              -1.0,
+              1.0,
+              -8.0
+            ],
+            "value": 1
+          },
+          {
+            "time": 6,
+            "target": [
+              -1.0,
+              1.0,
+              -8.0
+            ]
+          },
+          {
+            "time": 16,
+            "target": [
+              8.829,
+              -0.553,
+              -8.934
+            ]
+          },
+          {
+            "time": 26,
+            "target": [
+              8.829,
+              -0.553,
+              -8.934
+            ]
+          },
+          {
+            "time": 27,
+            "value": 1
+          },
+          {
+            "time": 30,
+            "value": 0
+          }
+        ],
+        "perspectives": [
+          "first_person",
+          "third_person"
+        ]
+      }
+    ],
+    "condition": {
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim",
+          "comparison": "==",
+          "compare_to": 19
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_anim_end",
+          "comparison": ">",
+          "compare_to": "world_time"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+  "hidden": true
+}

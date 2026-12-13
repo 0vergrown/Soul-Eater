@@ -1,0 +1,20 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/meister.png"
+  },
+  "impact": 1,
+  "order": 40,
+  "powers": [
+    "soul_eater:meister/weapon_meister",
+    "soul_eater:meister/soul_resonance",
+    "soul_eater:meister/soul_perception",
+    "soul_eater:meister/soul_menace",
+    "soul_eater:soul/soul_wavelength",
+    "soul_eater:meister/meister_soul",
+    "soul_eater:meister/soul_bond",
+    "soul_eater:meister/partner",
+    "soul_eater:meister/perceived",
+    "soul_eater:meister/soul_perception_panel",
+    "soul_eater:meister/kishin_hunting"
+  ]
+}

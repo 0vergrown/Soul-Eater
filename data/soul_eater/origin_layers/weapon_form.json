@@ -1,0 +1,33 @@
+{
+  "order": 1,
+  "name": "layer.soul_eater.weapon_form.name",
+  "gui_title": {
+    "choose_origin": "layer.soul_eater.weapon_form.choose_origin.name",
+    "view_origin": "layer.soul_eater.weapon_form.view_origin.name"
+  },
+  "missing_name": "layer.soul_eater.weapon_form.missing.name",
+  "missing_description": "layer.soul_eater.weapon_form.missing.description",
+  "origins": [
+    {
+      "condition": {
+        "type": "origins:origin",
+        "layer": "origins:origin",
+        "origin": "soul_eater:demon_weapon"
+      },
+      "origins": [
+        "soul_eater:scythe",
+        "soul_eater:gun",
+        "soul_eater:sword",
+        "soul_eater:shuriken",
+        "soul_eater:spear",
+        "soul_eater:bo_staff",
+        "soul_eater:ninja_sword",
+        "soul_eater:smoke_bomb",
+        "soul_eater:uncanny_sword",
+        "soul_eater:chain_sword",
+        "soul_eater:trident",
+        "soul_eater:bow"
+      ]
+    }
+  ]
+}

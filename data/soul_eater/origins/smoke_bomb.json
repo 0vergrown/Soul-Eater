@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/smoke_bomb.png"
+  },
+  "impact": 0,
+  "order": 8,
+  "powers": [
+    "soul_eater:smoke_bomb/smoke_fist",
+    "soul_eater:smoke_bomb/wielded_moveset",
+    "soul_eater:smoke_bomb/arm_model"
+  ]
+}

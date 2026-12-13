@@ -1,0 +1,488 @@
+{
+  "type": "apoli:multiple",
+  "kishin_eggs": {
+    "type": "apoli:action_on_entity_use",
+    "hands": [
+      "main_hand"
+    ],
+    "action_result": "success",
+    "bientity_condition": {
+      "type": "apoli:target_condition",
+      "condition": {
+        "type": "apoli:power",
+        "power": "soul_eater:souls/kishin_egg"
+      }
+    },
+    "bientity_action": {
+      "type": "apoli:if_else_list",
+      "actions": [
+        {
+          "condition": {
+            "type": "apoli:actor_condition",
+            "condition": {
+              "type": "apoli:resource",
+              "resource": "soul_eater:demon_weapon/weapon_soul_death",
+              "comparison": "==",
+              "compare_to": 1
+            }
+          },
+          "action": {
+            "type": "apoli:actor_action",
+            "action": {
+              "type": "apoli:text",
+              "bar": "actionbar",
+              "text": {
+                "translate": "soul_eater.souls.already_death",
+                "color": "#FFB0B0"
+              },
+              "fadein": 2,
+              "duration": 50,
+              "fadeout": 10
+            }
+          }
+        },
+        {
+          "condition": {
+            "type": "apoli:actor_condition",
+            "condition": {
+              "type": "apoli:resource",
+              "resource": "soul_eater:demon_weapon/weapon_soul_souls",
+              "comparison": ">=",
+              "compare_to": 99
+            }
+          },
+          "action": {
+            "type": "apoli:actor_action",
+            "action": {
+              "type": "apoli:text",
+              "bar": "actionbar",
+              "text": {
+                "translate": "soul_eater.souls.need_witch",
+                "color": "#D8A0FF"
+              },
+              "fadein": 2,
+              "duration": 60,
+              "fadeout": 10
+            }
+          }
+        },
+        {
+          "condition": {
+            "type": "apoli:constant",
+            "value": true
+          },
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:set_summon_max_life",
+                  "amount": 1
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:demon_weapon/weapon_soul_souls",
+                      "modifier": {
+                        "operation": "add_base_early",
+                        "value": 1
+                      }
+                    },
+                    {
+                      "type": "apoli:swing_hand",
+                      "hand": "main_hand"
+                    },
+                    {
+                      "type": "apoli:play_sound",
+                      "sound": "minecraft:entity.generic.eat",
+                      "volume": 1.0,
+                      "pitch": 0.8
+                    },
+                    {
+                      "type": "apoli:play_sound",
+                      "sound": "minecraft:entity.player.burp",
+                      "volume": 0.6,
+                      "pitch": 1.2
+                    },
+                    {
+                      "type": "apoli:spawn_particles",
+                      "particle": {
+                        "type": "apoli:custom",
+                        "texture": "soul_eater:textures/particle/kishin_wisp.png",
+                        "lifetime": 12,
+                        "size": 0.2,
+                        "end_size": 0.0,
+                        "color": "#FF3B3B",
+                        "end_color": "#5A000000",
+                        "gravity": -0.02,
+                        "friction": 0.9,
+                        "frames": 4,
+                        "frame_layout": "horizontal",
+                        "emissive": true,
+                        "blend": "additive",
+                        "physics": false,
+                        "alpha_bleed": true
+                      },
+                      "count": 12,
+                      "offset_y": 1.4,
+                      "spread": 0.25,
+                      "speed": 0.05
+                    },
+                    {
+                      "type": "apoli:if_else",
+                      "condition": {
+                        "type": "apoli:resource",
+                        "resource": "soul_eater:demon_weapon/weapon_soul_souls",
+                        "comparison": ">=",
+                        "compare_to": 99
+                      },
+                      "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                          {
+                            "type": "apoli:text",
+                            "bar": "title",
+                            "text": {
+                              "translate": "soul_eater.souls.ninety_nine.title",
+                              "color": "#FF5A6A"
+                            },
+                            "fadein": 4,
+                            "duration": 60,
+                            "fadeout": 12
+                          },
+                          {
+                            "type": "apoli:text",
+                            "bar": "subtitle",
+                            "text": {
+                              "translate": "soul_eater.souls.ninety_nine.subtitle",
+                              "color": "#D8A0FF"
+                            },
+                            "fadein": 4,
+                            "duration": 60,
+                            "fadeout": 12
+                          }
+                        ]
+                      },
+                      "else_action": {
+                        "type": "apoli:text",
+                        "bar": "actionbar",
+                        "text": {
+                          "translate": "soul_eater.souls.eaten",
+                          "color": "#FF8A8A"
+                        },
+                        "fadein": 2,
+                        "duration": 40,
+                        "fadeout": 10
+                      }
+                    },
+                    {
+                      "type": "apoli:run_function",
+                      "function": "soul_eater:demon_weapon/soul_bond_mirror"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "soul_eater:demon_weapon/weapon_soul_state",
+      "comparison": "==",
+      "compare_to": 0
+    }
+  },
+  "witch_souls": {
+    "type": "apoli:action_on_entity_use",
+    "hands": [
+      "main_hand"
+    ],
+    "action_result": "success",
+    "bientity_condition": {
+      "type": "apoli:target_condition",
+      "condition": {
+        "type": "apoli:power",
+        "power": "soul_eater:souls/witch_soul"
+      }
+    },
+    "bientity_action": {
+      "type": "apoli:if_else_list",
+      "actions": [
+        {
+          "condition": {
+            "type": "apoli:actor_condition",
+            "condition": {
+              "type": "apoli:resource",
+              "resource": "soul_eater:demon_weapon/weapon_soul_death",
+              "comparison": "==",
+              "compare_to": 1
+            }
+          },
+          "action": {
+            "type": "apoli:actor_action",
+            "action": {
+              "type": "apoli:text",
+              "bar": "actionbar",
+              "text": {
+                "translate": "soul_eater.souls.already_death",
+                "color": "#FFB0B0"
+              },
+              "fadein": 2,
+              "duration": 50,
+              "fadeout": 10
+            }
+          }
+        },
+        {
+          "condition": {
+            "type": "apoli:actor_condition",
+            "condition": {
+              "type": "apoli:resource",
+              "resource": "soul_eater:demon_weapon/weapon_soul_souls",
+              "comparison": ">=",
+              "compare_to": 99
+            }
+          },
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:set_summon_max_life",
+                  "amount": 1
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:demon_weapon/weapon_soul_witch",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 1
+                      }
+                    },
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:demon_weapon/weapon_soul_death",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 1
+                      }
+                    },
+                    {
+                      "type": "apoli:swing_hand",
+                      "hand": "main_hand"
+                    },
+                    {
+                      "type": "apoli:play_sound",
+                      "sound": "minecraft:entity.generic.eat",
+                      "volume": 1.0,
+                      "pitch": 0.6
+                    },
+                    {
+                      "type": "apoli:play_sound",
+                      "sound": "minecraft:ui.toast.challenge_complete",
+                      "volume": 1.0,
+                      "pitch": 1.0
+                    },
+                    {
+                      "type": "apoli:play_sound",
+                      "sound": "minecraft:entity.wither.spawn",
+                      "volume": 0.4,
+                      "pitch": 1.6
+                    },
+                    {
+                      "type": "apoli:spawn_particles",
+                      "particle": {
+                        "type": "apoli:custom",
+                        "texture": "soul_eater:textures/particle/soul_wisp.png",
+                        "lifetime": 30,
+                        "lifetime_variation": 6,
+                        "size": 0.4,
+                        "size_variation": 0.08,
+                        "end_size": 0.02,
+                        "color": "#D86BFF",
+                        "end_color": "#D86BFF00",
+                        "gravity": -0.02,
+                        "friction": 0.9,
+                        "frames": 4,
+                        "frame_layout": "horizontal",
+                        "loop_frames": true,
+                        "frame_time": 2,
+                        "emissive": true,
+                        "blend": "additive",
+                        "physics": false,
+                        "alpha_bleed": true
+                      },
+                      "count": 40,
+                      "offset_y": 1.0,
+                      "spread": {
+                        "x": 0.8,
+                        "y": 1.2,
+                        "z": 0.8
+                      },
+                      "speed": 0.05
+                    },
+                    {
+                      "type": "apoli:text",
+                      "bar": "title",
+                      "text": {
+                        "translate": "soul_eater.souls.death.title",
+                        "color": "#FF3B4E"
+                      },
+                      "fadein": 4,
+                      "duration": 90,
+                      "fadeout": 12
+                    },
+                    {
+                      "type": "apoli:text",
+                      "bar": "subtitle",
+                      "text": {
+                        "translate": "soul_eater.souls.death.subtitle",
+                        "color": "#F2D0FF"
+                      },
+                      "fadein": 4,
+                      "duration": 90,
+                      "fadeout": 12
+                    },
+                    {
+                      "type": "apoli:run_function",
+                      "function": "soul_eater:demon_weapon/soul_bond_mirror"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "condition": {
+            "type": "apoli:constant",
+            "value": true
+          },
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:set_summon_max_life",
+                  "amount": 1
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:and",
+                  "actions": [
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:demon_weapon/weapon_soul_souls",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "type": "apoli:modify_resource",
+                      "resource": "soul_eater:demon_weapon/weapon_soul_witch",
+                      "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "type": "apoli:swing_hand",
+                      "hand": "main_hand"
+                    },
+                    {
+                      "type": "apoli:play_sound",
+                      "sound": "minecraft:entity.generic.eat",
+                      "volume": 1.0,
+                      "pitch": 0.6
+                    },
+                    {
+                      "type": "apoli:play_sound",
+                      "sound": "minecraft:entity.wither.hurt",
+                      "volume": 0.6,
+                      "pitch": 0.6
+                    },
+                    {
+                      "type": "apoli:spawn_particles",
+                      "particle": {
+                        "type": "minecraft:smoke"
+                      },
+                      "count": 20,
+                      "offset_y": 1.2,
+                      "spread": 0.4,
+                      "speed": 0.05
+                    },
+                    {
+                      "type": "apoli:text",
+                      "bar": "title",
+                      "text": {
+                        "translate": "soul_eater.souls.lost.title",
+                        "color": "#FF5050"
+                      },
+                      "fadein": 4,
+                      "duration": 90,
+                      "fadeout": 12
+                    },
+                    {
+                      "type": "apoli:text",
+                      "bar": "subtitle",
+                      "text": {
+                        "translate": "soul_eater.souls.lost.subtitle",
+                        "color": "#F0C8C8"
+                      },
+                      "fadein": 4,
+                      "duration": 90,
+                      "fadeout": 12
+                    },
+                    {
+                      "type": "apoli:run_function",
+                      "function": "soul_eater:demon_weapon/soul_bond_mirror"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "soul_eater:demon_weapon/weapon_soul_state",
+      "comparison": "==",
+      "compare_to": 0
+    }
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/active.png",
+      "text": {
+        "translate": "soul_eater.badge.eat",
+        "with": [
+          {
+            "keybind": "key.use"
+          }
+        ]
+      }
+    }
+  ]
+}

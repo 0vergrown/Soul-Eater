@@ -1,0 +1,12 @@
+{
+  "icon": {
+    "texture": "soul_eater:textures/gui/icon/uncanny_sword.png"
+  },
+  "impact": 0,
+  "order": 9,
+  "powers": [
+    "soul_eater:uncanny_sword/shadow_arm",
+    "soul_eater:uncanny_sword/wielded_moveset",
+    "soul_eater:uncanny_sword/arm_model"
+  ]
+}
