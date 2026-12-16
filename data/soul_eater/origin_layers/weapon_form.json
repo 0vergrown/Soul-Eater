@@ -7,6 +7,9 @@
   },
   "missing_name": "layer.soul_eater.weapon_form.missing.name",
   "missing_description": "layer.soul_eater.weapon_form.missing.description",
+  "random": {
+    "allow": true
+  },
   "origins": [
     {
       "condition": {

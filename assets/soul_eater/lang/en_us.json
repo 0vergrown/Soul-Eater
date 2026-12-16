@@ -76,7 +76,7 @@
   "power.soul_eater.demon_weapon/soul_resonance.name": "Soul Resonance",
   "power.soul_eater.demon_weapon/weapon_transformation.description": "Turn into your full weapon form and jump into your Meister's hand. Your Meister needs an empty main hand and has to be within eight blocks, and they can also take you up by using you with an empty hand. While you are a weapon your body is gone, you see the fight through your Meister's eyes and the hearts on your screen are theirs. Only rejection damage, the void and /kill can still hurt you. Without a Meister, or too far away, the key opens your Soul Bond panel instead.",
   "power.soul_eater.demon_weapon/weapon_transformation.name": "Weapon Transformation",
-  "power.soul_eater.demon_weapon/wielded.description": "In your Meister's hands you still fight. Soul Guard braces your blade and gives your Meister Resistance II for two and a half seconds. Amplify pours your wavelength into the blade so your Meister hits 40% harder for five seconds. Sneak to turn back into a human beside your Meister.",
+  "power.soul_eater.demon_weapon/wielded.description": "In your Meister's hands you still fight. Soul Guard braces your blade and gives your Meister Resistance II for two and a half seconds. Amplify pours your wavelength into the blade so your Meister hits 40% harder for five seconds. Once you have been a weapon for three seconds, Sneak to turn back into a human beside your Meister.",
   "power.soul_eater.demon_weapon/wielded.name": "Wielded",
   "power.soul_eater.gun/arm_barrel.description": "Fire a soul bullet from the barrel your arm has become. With both arms transformed this becomes Twin Barrels: fire from both arm barrels at once.",
   "power.soul_eater.gun/arm_barrel.name": "Arm Barrel",

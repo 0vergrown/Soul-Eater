@@ -28,7 +28,7 @@ The pack adds its own damage types, and Minecraft counts that as an experimental
 | Layer | Choice |
 | --- | --- |
 | Origin | Demon Weapon |
-| Weapon Form | Scythe, Gun, Sword, Shuriken, Spear, Bo Staff, Ninja Sword, Smoke Bomb, Uncanny Sword, Chain Sword, Trident or Bow. Only Demon Weapons get this layer. |
+| Weapon Form | Scythe, Gun, Sword, Shuriken, Spear, Bo Staff, Ninja Sword, Smoke Bomb, Uncanny Sword, Chain Sword, Trident or Bow. Random, the last option in the menu, gives you one of the twelve by chance. Only Demon Weapons get this layer. |
 | Class | Meister. Demon Weapons can't pick it. |
 
 ## Demon Weapon
@@ -45,6 +45,8 @@ A Demon Weapon uses the two Origins keys, Active Power (Primary) and Active Powe
 | Use on a soul | eat it | |
 
 Your Meister needs an empty main hand and has to be within eight blocks. Without one nearby, Sneak and H opens your Soul Bond panel instead. While you are a weapon your body is hidden and you see through your Meister's eyes, and the hearts on your screen are theirs. Their hands don't show. Only rejection damage, the void and `/kill` can still hurt you.
+
+Sneak starts turning you back once you have been a weapon for three seconds, so pressing it again right after you transform does nothing. If you use toggle sneak, the press that stands you up doesn't count.
 
 ### Partial transformation
 

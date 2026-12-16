@@ -220,6 +220,12 @@
           "resource": "soul_eater:demon_weapon/weapon_soul_amplify_recharge",
           "comparison": "==",
           "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_since",
+          "comparison": "<=",
+          "compare_to": "world_time - 5"
         }
       ]
     }

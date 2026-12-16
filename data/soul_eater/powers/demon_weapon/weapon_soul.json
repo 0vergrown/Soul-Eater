@@ -73,6 +73,11 @@
     "start_value": 0,
     "persistent": false
   },
+  "since": {
+    "type": "apoli:resource",
+    "start_value": 0,
+    "persistent": false
+  },
   "guard_recharge": {
     "type": "apoli:cooldown",
     "cooldown": 240,
@@ -316,6 +321,14 @@
                             "modifier": {
                               "operation": "set_base",
                               "value": 1
+                            }
+                          },
+                          {
+                            "type": "apoli:modify_resource",
+                            "resource": "soul_eater:demon_weapon/weapon_soul_since",
+                            "modifier": {
+                              "operation": "set_base",
+                              "value": "world_time"
                             }
                           },
                           {
@@ -1619,10 +1632,25 @@
       "function": "soul_eater:demon_weapon/weapon_soul_revert"
     },
     "condition": {
-      "type": "apoli:resource",
-      "resource": "soul_eater:demon_weapon/weapon_soul_state",
-      "comparison": "==",
-      "compare_to": 1
+      "type": "apoli:all_of",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_state",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        {
+          "type": "apoli:sneaking",
+          "inverted": true
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "soul_eater:demon_weapon/weapon_soul_since",
+          "comparison": "<=",
+          "compare_to": "world_time - 60"
+        }
+      ]
     }
   },
   "bond_panel": {
@@ -1632,8 +1660,56 @@
     },
     "cooldown": 0,
     "entity_action": {
-      "type": "apoli:open_gui",
-      "power": "soul_eater:demon_weapon/soul_bond_panel"
+      "type": "apoli:delay",
+      "ticks": 2,
+      "action": {
+        "type": "apoli:if_else_list",
+        "actions": [
+          {
+            "condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:resource",
+                  "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                  "comparison": "==",
+                  "compare_to": 0
+                },
+                {
+                  "type": "apoli:sneaking"
+                }
+              ]
+            },
+            "action": {
+              "type": "apoli:run_function",
+              "function": "soul_eater:demon_weapon/weapon_soul_transform"
+            }
+          },
+          {
+            "condition": {
+              "type": "apoli:all_of",
+              "conditions": [
+                {
+                  "type": "apoli:resource",
+                  "resource": "soul_eater:demon_weapon/weapon_soul_state",
+                  "comparison": "==",
+                  "compare_to": 0
+                },
+                {
+                  "type": "apoli:resource",
+                  "resource": "soul_eater:demon_weapon/weapon_soul_arm",
+                  "comparison": "==",
+                  "compare_to": 0
+                }
+              ]
+            },
+            "action": {
+              "type": "apoli:open_gui",
+              "power": "soul_eater:demon_weapon/soul_bond_panel"
+            }
+          }
+        ]
+      }
     },
     "condition": {
       "type": "apoli:all_of",
