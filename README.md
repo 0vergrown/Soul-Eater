@@ -1,4 +1,4 @@
-# Soul Eater (data pack)
+# Soul Eater
 
 A Soul Eater data pack for Apoli and Origins. You play a Demon Weapon, a human who can turn into a weapon, or a Meister who fights with one. A Demon Weapon picks one of twelve weapon forms. In a Meister's hands it becomes that weapon, and the Meister gets eight techniques for it, picked with three left and right clicks. The weapon keeps playing while it is held: it answers its Meister's attacks in a timing panel, and each catch fires a Weapon Art or a Soul Resonance. Partners whose soul wavelengths match sync easily. Partners whose wavelengths clash hurt each other every time they fail. Names, moves and colours follow the anime and the manga.
 
